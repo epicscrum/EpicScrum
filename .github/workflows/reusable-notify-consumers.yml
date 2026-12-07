@@ -15,7 +15,7 @@ on:
         default: "epicscrum/Invoice-Manager,epicscrum/BillSplitter,epicscrum/ContactManager,epicscrum/HomeInvestor"
     secrets:
       ECOSYSTEM_DISPATCH_TOKEN:
-        required: true
+        required: false
 
 jobs:
   dispatch:
@@ -28,6 +28,10 @@ jobs:
           PACKAGE_VERSION: ${{ inputs.package_version }}
           CONSUMER_REPOS: ${{ inputs.consumer_repos }}
         run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "ECOSYSTEM_DISPATCH_TOKEN is not configured — skipping consumer dispatch."
+            exit 0
+          fi
           IFS=',' read -ra REPOS <<< "$CONSUMER_REPOS"
           for repo in "${REPOS[@]}"; do
             repo=$(echo "$repo" | xargs)
