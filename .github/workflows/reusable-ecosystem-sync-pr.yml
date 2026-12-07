@@ -1,0 +1,43 @@
+name: Reusable Ecosystem Sync PR
+
+on:
+  workflow_call:
+    inputs:
+      base_branch:
+        description: Target branch for the sync PR
+        type: string
+        default: main
+      node_version:
+        description: Node.js version
+        type: string
+        default: "22"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: npm
+      - run: npm ci
+      - name: Run contract-gated ecosystem sync
+        run: npm run ecosystem:sync -- --install
+      - name: Run unit tests
+        run: npm test
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/ecosystem-sync
+          base: ${{ inputs.base_branch }}
+          delete-branch: true
+          title: "chore(deps): sync @epicscrum/* ecosystem packages"
+          commit-message: "chore(deps): sync @epicscrum/* ecosystem packages"
+          body: |
+            Automated `@epicscrum/*` dependency update triggered via `ecosystem:sync`.
+            Verified with `*-contract.test.ts`, `tsc --noEmit`, and `npm test`.

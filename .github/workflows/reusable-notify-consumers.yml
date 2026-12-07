@@ -1,0 +1,40 @@
+name: Reusable Notify Ecosystem Consumers
+
+on:
+  workflow_call:
+    inputs:
+      package_name:
+        required: true
+        type: string
+      package_version:
+        required: true
+        type: string
+      consumer_repos:
+        description: Comma-separated list of owner/repo targets
+        type: string
+        default: "epicscrum/Invoice-Manager,epicscrum/BillSplitter,epicscrum/ContactManager,epicscrum/HomeInvestor"
+    secrets:
+      ECOSYSTEM_DISPATCH_TOKEN:
+        required: true
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch repository_dispatch to consumer apps
+        env:
+          GH_TOKEN: ${{ secrets.ECOSYSTEM_DISPATCH_TOKEN }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          PACKAGE_VERSION: ${{ inputs.package_version }}
+          CONSUMER_REPOS: ${{ inputs.consumer_repos }}
+        run: |
+          IFS=',' read -ra REPOS <<< "$CONSUMER_REPOS"
+          for repo in "${REPOS[@]}"; do
+            repo=$(echo "$repo" | xargs)
+            [ -z "$repo" ] && continue
+            echo "Dispatching $PACKAGE_NAME@$PACKAGE_VERSION -> $repo"
+            gh api "repos/$repo/dispatches" \
+              -f event_type="epicscrum-package-release" \
+              -F "client_payload[package]=$PACKAGE_NAME" \
+              -F "client_payload[version]=$PACKAGE_VERSION" || echo "Skipped $repo (not found or no access)"
+          done
