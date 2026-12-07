@@ -23,8 +23,10 @@ Central governance, architecture blueprints, standardized `ecosystem:sync` tooli
 
 ---
 
-## Architecture & Specifications
+## Architecture, Design & Specifications
 
+- [Suite Design Constitution (`DESIGN.md`)](design-system/DESIGN.md)
+- [`EPIC-DES-001`: Google Stitch Suite Design Workflow](design-system/EPIC-DES-001-google-stitch-workflow.md)
 - [Ecosystem Architecture Blueprint](app_module_%20development/ecosystem-architecture-blueprint.md)
 - [Functional Scoping: Apps & Modules](app_module_%20development/functional-scoping-apps-and-modules.md)
 - [Agent Framework Spec](app_module_%20development/agent-framework-spec.md)
