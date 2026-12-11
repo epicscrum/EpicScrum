@@ -35,7 +35,8 @@
 | `archetypes.json` (+ Zod schema) | ratified in `EPIC-SUITE-001` Subtask A | Page archetype contracts consumed by CodeSentry and the e2e-harness conformance pack |
 | `icons.json` | Invoice-Manager `design.md` Rule 10 | Button-icon allowlist for CodeSentry |
 | `CANON_VERSION` | `package.json` | Recorded in `DISPATCH.json` `canon_version` |
-| `design-system.html` (generated) | `tokens.json` + `DESIGN.md` | Static living showcase (light, dark, personas, radii, washes, KPI, table, dialog). Used as the Stitch seed and the human review page. Replaces the hand-staged `design-system/stitch/design-system.html`. |
+| `design-system.html` (generated) + `showcase` section data | `tokens.json` + `DESIGN.md` | **One source, two renderings:** the static showcase (Stitch seed, human review) and the section data that each app's Super Admin `/dev/design-system` page renders, so they mirror each other (`DESIGN.md` §8 superset of 13 sections). Replaces the hand-staged `stitch/design-system.html`. |
+| `archetypes.html` (generated) | `archetypes.json` | Visual archetype catalogue; replaces the hand-staged draft `stitch/archetypes.html`. |
 
 **Release law:** additive tokens, archetypes or icons → minor; changed or removed values → major. The changelog flags *"Stitch re-seed required"* whenever tokens change.
 

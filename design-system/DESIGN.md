@@ -1,7 +1,7 @@
 ---
 name: EpicScrum Suite Design System
-version: 2.0.0
-status: ACTIVE (C1–C3 ratified by Colin 2026-12-11; staged here until @epicscrum/design-canon ships)
+version: 2.1.0-rc.1
+status: ACTIVE for §1–§12 (C1–C3 and the §13 header law ratified 2026-12-11); §14–§15 proposed, awaiting confirmation. Staged here until @epicscrum/design-canon ships.
 last_updated: 2026-12-11
 extracted_from: Invoice-Manager/docs/explanation/design.md (v1.9.0, incl. Control Parity, Single-Overlay Law and Rules 8–10)
 source_of_truth: "@epicscrum/design-canon (EPIC-DES-002). Google Stitch is the design studio, never the source (EPIC-DES-001)."
@@ -104,7 +104,7 @@ Unless the Product Owner approves an explicit architectural departure:
 
 ## 4. Page Archetypes
 
-Every route declares one archetype; each archetype defines required components, forbidden patterns, a layout contract and a canonical reference route. The catalogue (`archetypes.json`) is drafted in Invoice-Manager `EPIC-SUITE-001` Subtask A, ratified by Colin, and then shipped in `@epicscrum/design-canon`. Candidates: `directory-ledger`, `entity-wizard`, `detail-drilldown`, `dashboard`, `capture-inbox`, `settings`, `public`.
+Every route declares one archetype; each archetype defines required components, forbidden patterns, a layout contract and a canonical reference route. The catalogue (`archetypes.json`) is drafted in Invoice-Manager `EPIC-SUITE-001` Subtask A, ratified by Colin, and then shipped in `@epicscrum/design-canon`. Candidates: `dashboard`, `directory-ledger`, `capture-inbox`, `entity-wizard`, `detail-drilldown`, `report-summary`, `settings`, `public`. The visual catalogue is [`stitch/archetypes.html`](./stitch/archetypes.html) (draft v0.1). Reference routes are chosen after the Stitch per-route views (explore test T8).
 
 ## 5. Control Parity, Mobile Density & Validation Washes
 
@@ -145,7 +145,20 @@ Every route declares one archetype; each archetype defines required components, 
 ## 8. Shapes, Elevation & Document A4 Canvas
 
 - **Radius Hierarchy:** Sovereign / Outer (`32px`: dashboards, modals, wizards, top rail, main step cards), Institutional (`20px`: search bars, list containers, wells, selectors), Atomic (`12px`: buttons, inputs, selects, tabs). Atomic radii nest inside Sovereign radii.
-- **Living showcase:** the visual reference is `design-system.html` (staged at `design-system/stitch/design-system.html`; generated from `tokens.json` once the package ships) and, in-app, the Super Admin page `/dev/design-system`, which must read the same tokens rather than hand-coded values.
+- **Living showcase (one source, two renderings):** the static `design-system.html` (Stitch seed) and the in-app Super Admin page `/dev/design-system` **must mirror each other section for section**. Both are rendered from the same section data and tokens in `@epicscrum/design-canon`, so neither can drift. The superset of sections:
+  1. Brand Sync sandbox
+  2. colour registry incl. info and warning
+  3. light/dark
+  4. persona accents
+  5. geometry + 4px ledger
+  6. elevation tiers
+  7. typography incl. currency formats
+  8. controls + the four washes with legend
+  9. KPI grid
+  10. directory-ledger table + card
+  11. Dialog
+  12. branded loader
+  13. toggles, checkboxes and badges
 - **Blueprint Mode:** Staging previews use `slate-50` (Light) or `slate-950` (Dark) with `backdrop-blur-2xl`, isolating an `850px` fixed-width A4 document canvas with a soft `0.15` alpha shadow.
 
 ## 9. Button Icon Governance
@@ -165,6 +178,47 @@ Labelled buttons MUST NOT carry decorative or redundant icons (e.g. a leading `+
 | C1 | Institutional radius: tokens said `24px`; live CSS (`--radius: 1.25rem`) and the `/dev/design-system` Geometry Oracle use `20px`. | **20px.** Token corrected; no app change needed. |
 | C2 | Overlay rule: the v1.9.0 suite copy allowed `<Sheet>` for read-only drill-down; Invoice-Manager's Single-Overlay Law forbids it. | **Single-Overlay Law adopted suite-wide** (§3). |
 | C3 | "Review" appeared as amber in the legend text but was implemented as the brand-coloured `drift` wash, with no amber token. | **Add `warning-*` status tokens (amber)** and map `drift` / "Review" to them (§5). Applying this in Invoice-Manager is a *visible* change and ships as its own small follow-up, outside the zero-visual-change adoption epic. |
+
+## 13. Page Header Law (ratified 2026-12-11)
+
+- Every in-app page renders exactly one **H1 title**, with an optional one-line subtitle (period or context). The shell eyebrow is navigation context only, never the page title.
+- Pages should be as clean and consistent as possible. The default variant is `standard`: title, optional subtitle, then at most one primary action (right on desktop, sticky dock on mobile).
+- **Variants** (e.g. `with-period-selector`, `with-tabs`) must be **approved and declared in the canon** first, and may only be used where a spec names them. An undeclared header layout is drift.
+
+## 14. Collection Display: Table & Card (proposed, awaiting confirmation)
+
+- **The 5-row rule (ratified):** whenever a list shows **stored** data that can exceed 5 rows, `<DataTableEngine />` **with search** is the default unless a specific departure is approved. A plain table is allowed only with a declared waiver, when the rows are guaranteed ≤5 (e.g. a small team list) or the data is computed and not stored (statements). Payment history must use `<DataTableEngine />`.
+- **Two presentations from one engine:** table view (desktop default) and card view (always on mobile; optional desktop toggle where visual identity matters, e.g. Contact-Manager avatars, property photos).
+- **Field manifest per entity.** Each field has exactly one role, which decides where it appears:
+
+  | Role | Max | Table | Card |
+  | :--- | :--- | :--- | :--- |
+  | `identity` | 1 | first column, bold, searchable | title |
+  | `subtitle` | 1 | second line under identity | muted line under title |
+  | `metric` | 1 | right-aligned mono column | top-right, mono |
+  | `status` | 1 | badge column | footer badge |
+  | `key` | 3 table / 2 card | visible, sortable columns | meta rows |
+  | `optional` | any | hidden; column picker | hidden; reached via "View details" |
+  | `detail` | any | never listed | never listed |
+
+- **Actions:** row or card click opens the detail Dialog. Secondary actions live in the row menu (`MoreHorizontal`): View, Edit, Copy, Share, then Delete last and separated.
+- **Choosing roles:** use the entity's top tasks. What the user needs to identify, decide and act goes in the list; everything else goes to `detail`. Sensitive personal data (ID numbers, bank details) is always `detail` (POPIA).
+
+## 15. Currency Display (Colin's scheme 2026-12-11; open points marked)
+
+- **Font and wrapping:** always mono; non-breaking spaces as the thousands separator, so an amount never wraps.
+- **Cents:** shown only in **documents** (PDF, email, statements) and on pages whose key user is the **accountant** role. Dashboards and KPIs drop the cents.
+- **Dashboard / KPI scale:**
+  - values below R10 000 show in full without cents (`R9 999`);
+  - from R10 000, compact with up to three decimals, trailing zeros trimmed, lowercase suffix (`R10k`, `R11.52k`, `R999.999k`);
+  - from R1 000 000, millions (`R1m`, `R1.245m`), up to `R999.999m`.
+- **Compacted values** expose the full amount in a `title` and an `aria-label`.
+- **Open points (confirm):**
+  - (a) Space after "R": the en-ZA locale standard puts a *non-breaking* space after R (`R 950,00`). Colin proposed a space only below R1 000. The recommendation is **no space at any size** (`R950`, `R9 999`, `R10k`), so a KPI row never mixes `R 950` with `R9 999` and `R10k`.
+  - (b) Decimal mark: the locale standard is a comma; the apps use a dot. The recommendation is to keep the **dot**, because `R11,52k` would read as a thousands separator.
+  - (c) Ledger tables on non-accountant pages: full rands with cents (as shown), or whole rands?
+  - (d) Rounding beyond three decimals in compact form (e.g. R11 523.40 → `R11.523k`; R1 245 600 → `R1.246m`): round half-up?
+- Implemented once, as a shared formatter (`formatZar(value, context)`, contexts `document | accountant | ledger | kpi`) in `@epicscrum/sa-utils`; no app formats currency by hand.
 
 ## 12. Do's and Don'ts
 

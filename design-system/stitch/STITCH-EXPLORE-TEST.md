@@ -13,6 +13,7 @@
 | Design rules + tokens | `EpicScrum/design-system/DESIGN.md` (v2.0.0) | YAML token header + 12 rule sections |
 | Living showcase (HTML) | `EpicScrum/design-system/stitch/design-system.html` | Open in Chrome; self-contained; exact token values, light + dark + persona accents |
 | Showcase screenshots | `stitch/stitch-design-system-desktop.png`, `stitch/stitch-design-system-mobile.png` | Use if Stitch will not take HTML |
+| Archetype catalogue (HTML) | `EpicScrum/design-system/stitch/archetypes.html` | Wireframes + rules per archetype; paste the Required/Forbidden lists into T2, T3 and T8 prompts |
 | App reference screenshots | `C:\Users\colin\Downloads\Firebase Studio\Invoice Manager\Playwright\2026-12-10_Run-02_full_develop_PASS\00-viewport-sweep\{desktop,mobile}\` | Use: `01-app-dashboard`, `04-app-invoices` (directory-ledger), `11-app-bills-create` (wizard), `12-app-bills-suppliers`, `22-commission-app-bills` (Commission capture), `20-commission-app-dashboard`. Sandbox data: keep these local, **do not** commit them to a public repo. |
 
 Create a new Stitch project called **"EpicScrum Suite — Explore Test 2026-12-11"**.
@@ -64,6 +65,22 @@ Prompt:
 
 **Check, and note every violation:** a slide-over drawer instead of a centred dialog · native date or select inputs · decorative icons on labelled buttons · raw colours outside the palette · invented component styles.
 
+### T8 — Per-route views (chooses the reference pages)
+For each Commission route, upload the **current** Commission screenshot and its **SME** counterpart (both mobile, from the Run-02 folder). Then prompt:
+> *"Here are two versions of the same page type from one app suite. Using the attached design system and the page archetype described below, design the best single version for both. Keep one H1 page title, the KPI grid 2×2 on mobile, a single primary action, and amounts in a monospace font."* (Paste the archetype's Required/Forbidden lists from `archetypes.html`.)
+
+| Route | Archetype | Commission shot | SME shot |
+|---|---|---|---|
+| `/dashboard` | dashboard | `20-commission-app-dashboard` | `01-app-dashboard` |
+| `/bills` | capture-inbox | `22-commission-app-bills` | `10-app-bills` |
+| `/income` | directory-ledger | `23-commission-app-income` | `04-app-invoices` |
+| `/tax-summary` | report-summary | `25-commission-app-tax-summary` | (none; desktop `/vat` from staging) |
+| `/logbook` | capture-inbox? | `24-commission-app-logbook` | `10-app-bills` |
+| `/profile` | entity-wizard | `21-commission-app-profile` | `11-app-bills-create` |
+| `/settings/billing` | settings | `27-commission-app-settings-billing` | (same page) |
+
+**Record per route:** which version Stitch's result is closer to, what you would keep from each, and your choice of **reference page** (or "Stitch result becomes the target"). This answers ratification questions 1–2 in the drift audit.
+
 ---
 
 ## 3. Results (fill in)
@@ -79,6 +96,7 @@ Prompt:
 | T5 Dark / persona | | |
 | T6 Approval artefact | | |
 | T7 Off-canon violations | | |
+| T8 Per-route views | | Reference page per route: … |
 
 ## 4. Recommendations (fill in after the session; Claude Code can draft from your notes)
 
