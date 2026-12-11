@@ -34,6 +34,8 @@ Use **Google Stitch** (`stitch.withgoogle.com`) as the **design studio** for all
 
 **Purpose:** prove what Stitch can and cannot do with our canon *before* building any process around it. This is run by Colin in the browser; Browser Gemini may assist.
 
+**▶ Run sheet & results template:** [`stitch/STITCH-EXPLORE-TEST.md`](./stitch/STITCH-EXPLORE-TEST.md). The seed pack is staged in [`stitch/`](./stitch/): the `design-system.html` showcase plus desktop and mobile PNGs. The list below is kept for reference.
+
 **Seed pack (prepared by Claude Code):**
 - [`DESIGN.md`](./DESIGN.md) v2.0.0-rc.1 (token front matter + rules).
 - Six Invoice-Manager reference screenshots, from the latest Playwright Review Workbench run (`C:\Users\colin\Downloads\Firebase Studio\Invoice Manager\Playwright\<latest run>\`), at desktop and 375px mobile:

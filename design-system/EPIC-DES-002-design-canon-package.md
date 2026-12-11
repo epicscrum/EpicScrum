@@ -35,13 +35,14 @@
 | `archetypes.json` (+ Zod schema) | ratified in `EPIC-SUITE-001` Subtask A | Page archetype contracts consumed by CodeSentry and the e2e-harness conformance pack |
 | `icons.json` | Invoice-Manager `design.md` Rule 10 | Button-icon allowlist for CodeSentry |
 | `CANON_VERSION` | `package.json` | Recorded in `DISPATCH.json` `canon_version` |
+| `design-system.html` (generated) | `tokens.json` + `DESIGN.md` | Static living showcase (light, dark, personas, radii, washes, KPI, table, dialog). Used as the Stitch seed and the human review page. Replaces the hand-staged `design-system/stitch/design-system.html`. |
 
 **Release law:** additive tokens, archetypes or icons → minor; changed or removed values → major. The changelog flags *"Stitch re-seed required"* whenever tokens change.
 
 ## 3. Subtasks
 
 ### SUBTASK-A: Canon reconciliation & ratification
-- Resolve `DESIGN.md` §11 conflicts with Colin: C1 (20px vs 24px institutional radius), C2 (Single-Overlay Law adopted), C3 (amber `Review` wash).
+- ✅ **Done 2026-12-11:** `DESIGN.md` v2.0.0. C1 → 20px (confirmed against the `/dev/design-system` Geometry Oracle); C2 → Single-Overlay Law suite-wide; C3 → new `warning-*` amber tokens, with the `drift` / "Review" wash mapped to them. The C3 token values are proposed and must pass WCAG AA contrast in Subtask C before release.
 - Publish `DESIGN.md` v2.0.0 final. Record which Invoice-Manager `design.md` sections stay app-local (Invoice-Manager-specific examples and paths) and which are suite law.
 
 ### SUBTASK-B: Token extraction (gated by DES-001 T1/T4)
@@ -52,6 +53,8 @@
 - `scripts/generate.mjs` emits `dist/theme.css`, `dist/tailwind-preset.cjs` and `dist/tokens.d.ts`.
 - **Parity test:** the generated variables equal Invoice-Manager's current suite variables for light, dark and every persona (fixture copied from Invoice-Manager `globals.css` at a pinned commit). This proves adoption causes zero visual change.
 - The preset test resolves the preset in a minimal Tailwind v3 config and asserts the class-to-variable mappings.
+- Generate `design-system.html` from `tokens.json`. A contrast test asserts WCAG AA (4.5:1 text) for every status foreground on its surface in light and dark, including the new `warning-*`.
+- **Parity exception:** `warning-*` tokens are new, so the parity test treats them as additive (Invoice-Manager has no current value).
 
 ### SUBTASK-D: Archetypes & icons data (gated by SUITE-001 Subtask A ratification)
 - `archetypes.json` and `icons.json` with Zod schemas and validation tests.

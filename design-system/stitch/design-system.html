@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>EpicScrum Suite Design System v2.0.0 — Stitch Seed</title>
+<!--
+  EpicScrum Suite Design System — static showcase (v2.0.0, 2026-12-11)
+  Source of truth: EpicScrum/design-system/DESIGN.md (moving to @epicscrum/design-canon, EPIC-DES-002).
+  Token values copied from Invoice-Manager src/app/globals.css; warning-* added per C3.
+  Hand-staged for the Stitch explore test. From DES-002 onwards this file is GENERATED from tokens.json: do not edit by hand.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tokens: light ---------- */
+  .theme-light {
+    --background: 210 40% 98%; --foreground: 224 71% 4%;
+    --brand-primary: 302 20% 44%; --brand-primary-foreground: 0 0% 100%;
+    --brand-border: 214.3 31.8% 91.4%;
+    --card-bg: 0 0% 100%; --card-border: 214.3 31.8% 91.4%;
+    --muted: 210 40% 96.1%; --muted-foreground: 215.4 16.3% 40%;
+    --border: 214.3 31.8% 91.4%; --input: 214.3 31.8% 91.4%;
+    --info-surface: 210 100% 96%; --info-border: 210 90% 90%; --info-foreground: 210 90% 40%;
+    --success-surface: 150 60% 97%; --success-border: 150 50% 90%; --success-foreground: 150 80% 27%;
+    --warning-surface: 48 100% 96%; --warning-border: 45 93% 77%; --warning-foreground: 32 95% 28%;
+    --destructive: 0 84.2% 42%; --destructive-surface: 0 100% 97%; --destructive-border: 0 100% 92%;
+    --label: 215.4 16.3% 47%;
+    --card-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  }
+  /* ---------- Tokens: dark ---------- */
+  .theme-dark {
+    --background: 224 71% 2%; --foreground: 210 40% 98%;
+    --brand-primary: 302 20% 44%; --brand-primary-foreground: 0 0% 100%;
+    --brand-border: 224 71% 14%;
+    --card-bg: 224 71% 4%; --card-border: 224 71% 14%;
+    --muted: 215 25% 18%; --muted-foreground: 215 20% 65%;
+    --border: 224 71% 14%; --input: 215 25% 18%;
+    --info-surface: 210 100% 5%; --info-border: 210 100% 25%; --info-foreground: 210 100% 70%;
+    --success-surface: 150 60% 5%; --success-border: 150 80% 20%; --success-foreground: 150 80% 60%;
+    --warning-surface: 38 90% 6%; --warning-border: 38 80% 25%; --warning-foreground: 45 95% 62%;
+    --destructive: 0 90% 65%; --destructive-surface: 0 100% 5%; --destructive-border: 0 100% 25%;
+    --label: 0 0% 100% / 0.7;
+    --card-shadow: none;
+  }
+  /* ---------- Persona accents (override --brand-primary only) ---------- */
+  .theme-light[data-persona="sme"]         { --brand-primary: 302.6 20.5% 43.9%; }
+  .theme-dark[data-persona="sme"]          { --brand-primary: 303.2 20.7% 64.9%; --brand-primary-foreground: 222.2 47.4% 11.2%; }
+  .theme-light[data-persona="commission"]  { --brand-primary: 175.3 77.4% 26.1%; }
+  .theme-dark[data-persona="commission"]   { --brand-primary: 175.2 77.5% 65.1%; --brand-primary-foreground: 222.2 47.4% 11.2%; }
+  .theme-light[data-persona="rental_host"] { --brand-primary: 243.7 54.5% 41.4%; }
+  .theme-dark[data-persona="rental_host"]  { --brand-primary: 243.8 54.9% 66.1%; --brand-primary-foreground: 222.2 47.4% 11.2%; }
+
+  /* ---------- Geometry ---------- */
+  :root { --radius-sovereign: 32px; --radius-institutional: 20px; --radius-atomic: 12px; }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Manrope", sans-serif; background: hsl(210 40% 98%); color: hsl(224 71% 4%); }
+  .page { max-width: 1400px; margin: 0 auto; padding: 24px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 1000px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  .panel { background: hsl(var(--background)); color: hsl(var(--foreground)); border-radius: var(--radius-sovereign); padding: 24px; border: 1px solid hsl(var(--border)); min-width: 0; }
+  .card { background: hsl(var(--card-bg)); border: 1px solid hsl(var(--card-border)); border-radius: var(--radius-sovereign); padding: 24px; box-shadow: var(--card-shadow); margin-top: 16px; min-width: 0; }
+  .well { border-radius: var(--radius-institutional); border: 1px solid hsl(var(--border)); padding: 16px; }
+  h1 { font-weight: 900; font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 800; font-size: 18px; margin: 0 0 12px; }
+  .label { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em; color: hsl(var(--label)); }
+  .micro { font-size: 11px; color: hsl(var(--muted-foreground)); }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stack > * + * { margin-top: 12px; }
+
+  /* Swatches */
+  .swatches { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  @media (min-width: 640px) { .swatches { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .swatch { height: 64px; border-radius: var(--radius-atomic); display: flex; align-items: flex-end; padding: 8px; border: 1px solid hsl(var(--border)); font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Radii */
+  .radii { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .radius-demo { height: 72px; display: flex; align-items: center; justify-content: center; background: hsl(var(--brand-primary) / 0.1); border: 2px solid hsl(var(--brand-primary) / 0.2); }
+
+  /* Spacing ledger */
+  .ledger { display: flex; align-items: flex-end; gap: 6px; }
+  .ledger div { width: 20px; background: hsl(var(--brand-primary)); border-radius: 2px 2px 0 0; }
+
+  /* Controls */
+  .btn { font-family: inherit; font-weight: 800; font-size: 14px; border-radius: var(--radius-atomic); padding: 10px 16px; border: 2px solid transparent; cursor: pointer; }
+  .btn-primary { background: hsl(var(--brand-primary)); color: hsl(var(--brand-primary-foreground)); }
+  .btn-outline { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+  .btn-destructive { background: hsl(var(--destructive)); color: #fff; }
+  .field { display: block; }
+  .input { width: 100%; font-family: inherit; font-size: 14px; color: inherit; background: transparent; border: 2px solid hsl(var(--input)); border-radius: var(--radius-atomic); padding: 10px 12px; }
+  .input.focus { border-color: hsl(var(--brand-primary)); }
+  .wash-valid { border-color: hsl(var(--success-border)); background: hsl(var(--success-surface)); }
+  .wash-optional { border-color: hsl(var(--border) / 0.6); background: hsl(var(--muted) / 0.4); }
+  .wash-invalid { border-color: hsl(var(--destructive) / 0.4); background: hsl(var(--destructive) / 0.05); }
+  .wash-review { border-color: hsl(var(--warning-border)); background: hsl(var(--warning-surface)); }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+  .dot { width: 12px; height: 12px; border-radius: 4px; border: 2px solid; }
+
+  /* KPI grid: 2x2 on phones, 4 across on large screens */
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  @media (min-width: 1200px) { .kpis { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; } }
+  .kpi { border: 1px solid hsl(var(--card-border)); border-radius: var(--radius-institutional); padding: 12px; min-width: 0; }
+  .kpi .mono { font-size: 18px; font-weight: 700; display: block; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* DataTableEngine look */
+  .table-wrap { border: 1px solid hsl(var(--border)); border-radius: var(--radius-institutional); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 10px 12px; background: hsl(var(--muted)); }
+  td { padding: 10px 12px; border-top: 1px solid hsl(var(--border)); }
+  .badge { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
+  .b-success { color: hsl(var(--success-foreground)); background: hsl(var(--success-surface)); border-color: hsl(var(--success-border)); }
+  .b-warning { color: hsl(var(--warning-foreground)); background: hsl(var(--warning-surface)); border-color: hsl(var(--warning-border)); }
+  .b-destructive { color: hsl(var(--destructive)); background: hsl(var(--destructive-surface)); border-color: hsl(var(--destructive-border)); }
+  .b-muted { color: hsl(var(--muted-foreground)); background: hsl(var(--muted)); border-color: hsl(var(--border)); }
+
+  /* Dialog (the only permitted overlay) */
+  .dialog { max-width: 420px; margin: 0 auto; background: hsl(var(--card-bg)); border: 1px solid hsl(var(--card-border)); border-radius: var(--radius-sovereign); padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+  /* Persona strip */
+  .personas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .persona { border-radius: var(--radius-institutional); padding: 12px; border: 1px solid hsl(var(--border)); }
+  .persona .chip { height: 28px; border-radius: var(--radius-atomic); background: hsl(var(--brand-primary)); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header style="margin-bottom: 24px;">
+    <p class="label" style="color: hsl(215.4 16.3% 47%);">EpicScrum Suite · Design Constitution v2.0.0</p>
+    <h1>Institutional Trust through Modern Precision</h1>
+    <p style="max-width: 760px; color: hsl(215.4 16.3% 40%);">Static showcase of the suite design tokens and core patterns, for Google Stitch. Light and dark are shown side by side; persona accents override the brand colour only. Status colours (info, success, warning, destructive) never change with persona.</p>
+  </header>
+
+  <div class="grid-2">
+    <!-- ============ LIGHT ============ -->
+    <section class="panel theme-light" data-persona="sme" aria-label="Light theme">
+      <p class="label">Light theme · SME persona (Institutional Plum)</p>
+
+      <div class="card">
+        <h2>Colour registry</h2>
+        <div class="swatches">
+          <div class="swatch" style="background:hsl(var(--brand-primary));color:hsl(var(--brand-primary-foreground))">Brand primary</div>
+          <div class="swatch" style="background:hsl(var(--brand-primary) / 0.1);color:hsl(var(--brand-primary))">Brand surface</div>
+          <div class="swatch" style="background:hsl(var(--muted));color:hsl(var(--muted-foreground))">Muted</div>
+          <div class="swatch" style="background:hsl(var(--card-bg))">Card</div>
+          <div class="swatch" style="background:hsl(var(--info-surface));color:hsl(var(--info-foreground));border-color:hsl(var(--info-border))">Info</div>
+          <div class="swatch" style="background:hsl(var(--success-surface));color:hsl(var(--success-foreground));border-color:hsl(var(--success-border))">Success</div>
+          <div class="swatch" style="background:hsl(var(--warning-surface));color:hsl(var(--warning-foreground));border-color:hsl(var(--warning-border))">Warning (review)</div>
+          <div class="swatch" style="background:hsl(var(--destructive-surface));color:hsl(var(--destructive));border-color:hsl(var(--destructive-border))">Destructive</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Geometry</h2>
+        <div class="radii">
+          <div class="stack"><div class="radius-demo" style="border-radius:32px"><span class="mono">32px</span></div><p class="micro">Sovereign · dashboards, modals, wizards</p></div>
+          <div class="stack"><div class="radius-demo" style="border-radius:20px"><span class="mono">20px</span></div><p class="micro">Institutional · search bars, list containers</p></div>
+          <div class="stack"><div class="radius-demo" style="border-radius:12px"><span class="mono">12px</span></div><p class="micro">Atomic · buttons, inputs, selects</p></div>
+        </div>
+        <p class="label" style="margin-top:20px;">4px spacing ledger</p>
+        <div class="ledger" aria-hidden="true">
+          <div style="height:4px"></div><div style="height:8px"></div><div style="height:12px"></div><div style="height:16px"></div><div style="height:24px"></div><div style="height:32px"></div><div style="height:40px"></div><div style="height:48px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Typography</h2>
+        <div class="stack">
+          <p class="label">Label atom · Manrope 900 · 0.2em · uppercase · 10px</p>
+          <p style="font-weight:800;font-size:22px;margin:0;">Heading · Manrope 800</p>
+          <p style="margin:0;">Body copy in South African English: colour, organise, finalise.</p>
+          <p class="mono" style="margin:0;font-size:20px;font-weight:700;">R 12 450,00 · INV-2026-0142 · 03 Nov 2026</p>
+          <p class="micro">Financial amounts, document numbers and prefixes use JetBrains Mono. Dates render as DD MMM YYYY.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Controls &amp; validation washes</h2>
+        <div class="row">
+          <button class="btn btn-primary">Save invoice</button>
+          <button class="btn btn-outline">Cancel</button>
+          <button class="btn btn-destructive">Delete</button>
+        </div>
+        <p class="micro">Labelled buttons carry no decorative icons.</p>
+        <div class="legend" style="margin:16px 0 8px;">
+          <span><i class="dot" style="border-color:hsl(var(--success-border));background:hsl(var(--success-surface))"></i>Complete</span>
+          <span><i class="dot" style="border-color:hsl(var(--border));background:hsl(var(--muted))"></i>Optional</span>
+          <span><i class="dot" style="border-color:hsl(var(--destructive) / 0.4);background:hsl(var(--destructive) / 0.05)"></i>Required / invalid</span>
+          <span><i class="dot" style="border-color:hsl(var(--warning-border));background:hsl(var(--warning-surface))"></i>Review</span>
+        </div>
+        <div class="stack">
+          <label class="field"><span class="label">Default (no wash)</span><input class="input" value="Transparent until focused" readonly></label>
+          <label class="field"><span class="label">Focused</span><input class="input focus" value="Border ignites with brand" readonly></label>
+          <label class="field"><span class="label">Valid</span><input class="input wash-valid" value="Acme Trading (Pty) Ltd" readonly></label>
+          <label class="field"><span class="label">Optional</span><input class="input wash-optional" placeholder="PO number" readonly></label>
+          <label class="field"><span class="label">Required</span><input class="input wash-invalid" placeholder="VAT number" readonly></label>
+          <label class="field"><span class="label">Review (scanned value differs)</span><input class="input wash-review" value="R 1 149,99" readonly></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dashboard KPIs (2×2 on phones)</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="label">Outstanding</span><span class="mono">R 48 210,00</span></div>
+          <div class="kpi"><span class="label">Overdue</span><span class="mono">R 6 900,00</span></div>
+          <div class="kpi"><span class="label">Paid (30d)</span><span class="mono">R 71 340,50</span></div>
+          <div class="kpi"><span class="label">VAT due</span><span class="mono">R 9 870,12</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Directory / ledger (DataTableEngine)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="label">Number</th><th class="label">Client</th><th class="label">Amount</th><th class="label">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">INV-0142</td><td>Acme Trading</td><td class="mono">R 12 450,00</td><td><span class="badge b-success">Paid</span></td></tr>
+              <tr><td class="mono">INV-0141</td><td>Blue Crane Logistics</td><td class="mono">R 3 200,00</td><td><span class="badge b-warning">Review</span></td></tr>
+              <tr><td class="mono">INV-0140</td><td>Karoo Foods</td><td class="mono">R 6 900,00</td><td><span class="badge b-destructive">Overdue</span></td></tr>
+              <tr><td class="mono">INV-0139</td><td>Fynbos Studio</td><td class="mono">R 1 850,00</td><td><span class="badge b-muted">Draft</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dialog (the only permitted overlay)</h2>
+        <div class="dialog">
+          <p class="label">Quick add</p>
+          <h2 style="margin-top:4px;">New supplier</h2>
+          <label class="field"><span class="label">Supplier name</span><input class="input wash-invalid" placeholder="Required" readonly></label>
+          <div class="row" style="justify-content:flex-end;margin-top:16px;"><button class="btn btn-outline">Cancel</button><button class="btn btn-primary">Save supplier</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DARK ============ -->
+    <section class="panel theme-dark" data-persona="sme" aria-label="Dark theme">
+      <p class="label">Dark theme · SME persona</p>
+
+      <div class="card">
+        <h2>Colour registry</h2>
+        <div class="swatches">
+          <div class="swatch" style="background:hsl(var(--brand-primary));color:hsl(var(--brand-primary-foreground))">Brand primary</div>
+          <div class="swatch" style="background:hsl(var(--brand-primary) / 0.12);color:hsl(var(--brand-primary))">Brand surface</div>
+          <div class="swatch" style="background:hsl(var(--muted));color:hsl(var(--muted-foreground))">Muted</div>
+          <div class="swatch" style="background:hsl(var(--card-bg))">Card</div>
+          <div class="swatch" style="background:hsl(var(--info-surface));color:hsl(var(--info-foreground));border-color:hsl(var(--info-border))">Info</div>
+          <div class="swatch" style="background:hsl(var(--success-surface));color:hsl(var(--success-foreground));border-color:hsl(var(--success-border))">Success</div>
+          <div class="swatch" style="background:hsl(var(--warning-surface));color:hsl(var(--warning-foreground));border-color:hsl(var(--warning-border))">Warning (review)</div>
+          <div class="swatch" style="background:hsl(var(--destructive-surface));color:hsl(var(--destructive));border-color:hsl(var(--destructive-border))">Destructive</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Controls &amp; validation washes</h2>
+        <div class="row">
+          <button class="btn btn-primary">Save invoice</button>
+          <button class="btn btn-outline">Cancel</button>
+        </div>
+        <div class="stack" style="margin-top:16px;">
+          <label class="field"><span class="label">Default (no wash)</span><input class="input" value="Transparent until focused" readonly></label>
+          <label class="field"><span class="label">Valid</span><input class="input wash-valid" value="Acme Trading (Pty) Ltd" readonly></label>
+          <label class="field"><span class="label">Required</span><input class="input wash-invalid" placeholder="VAT number" readonly></label>
+          <label class="field"><span class="label">Review</span><input class="input wash-review" value="R 1 149,99" readonly></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dashboard KPIs</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="label">Outstanding</span><span class="mono">R 48 210,00</span></div>
+          <div class="kpi"><span class="label">Overdue</span><span class="mono">R 6 900,00</span></div>
+          <div class="kpi"><span class="label">Paid (30d)</span><span class="mono">R 71 340,50</span></div>
+          <div class="kpi"><span class="label">VAT due</span><span class="mono">R 9 870,12</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Directory / ledger</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="label">Number</th><th class="label">Client</th><th class="label">Amount</th><th class="label">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">INV-0142</td><td>Acme Trading</td><td class="mono">R 12 450,00</td><td><span class="badge b-success">Paid</span></td></tr>
+              <tr><td class="mono">INV-0141</td><td>Blue Crane Logistics</td><td class="mono">R 3 200,00</td><td><span class="badge b-warning">Review</span></td></tr>
+              <tr><td class="mono">INV-0140</td><td>Karoo Foods</td><td class="mono">R 6 900,00</td><td><span class="badge b-destructive">Overdue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Persona accents (brand colour only)</h2>
+        <div class="personas">
+          <div class="persona theme-dark" data-persona="sme"><span class="label">SME</span><div class="chip"></div></div>
+          <div class="persona theme-dark" data-persona="commission"><span class="label">Commission</span><div class="chip"></div></div>
+          <div class="persona theme-dark" data-persona="rental_host"><span class="label">Rental</span><div class="chip"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel theme-light" style="margin-top:24px;" aria-label="Persona accents light">
+    <p class="label">Persona accents · light</p>
+    <div class="personas" style="margin-top:12px;">
+      <div class="persona theme-light" data-persona="sme"><span class="label">SME · Institutional Plum</span><div class="chip"></div></div>
+      <div class="persona theme-light" data-persona="commission"><span class="label">Commission · Teal</span><div class="chip"></div></div>
+      <div class="persona theme-light" data-persona="rental_host"><span class="label">Rental · Indigo</span><div class="chip"></div></div>
+    </div>
+    <p class="micro" style="margin-top:12px;">Rules Stitch must respect: Dialog is the only overlay (no slide-over drawers); no native select or date inputs; no decorative icons on labelled buttons; directory pages use the ledger table pattern; create/edit flows use the step wizard; A4 document previews sit on an 850px canvas.</p>
+  </section>
+</div>
+</body>
+</html>

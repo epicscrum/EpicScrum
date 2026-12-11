@@ -1,7 +1,7 @@
 ---
 name: EpicScrum Suite Design System
-version: 2.0.0-rc.1
-status: RELEASE CANDIDATE (pending Colin's ratification of §11 conflicts)
+version: 2.0.0
+status: ACTIVE (C1–C3 ratified by Colin 2026-12-11; staged here until @epicscrum/design-canon ships)
 last_updated: 2026-12-11
 extracted_from: Invoice-Manager/docs/explanation/design.md (v1.9.0, incl. Control Parity, Single-Overlay Law and Rules 8–10)
 source_of_truth: "@epicscrum/design-canon (EPIC-DES-002). Google Stitch is the design studio, never the source (EPIC-DES-001)."
@@ -16,10 +16,15 @@ tokens:
     muted: "var(--muted-foreground)"
     slate-light: "text-slate-400"
     slate-dark: "text-white/70"
+    # Status families (HSL triples; light / dark). warning-* added 2026-12-11 (C3).
+    info: { surface: "210 100% 96% / 210 100% 5%", border: "210 90% 90% / 210 100% 25%", foreground: "210 90% 40% / 210 100% 70%" }
+    success: { surface: "150 60% 97% / 150 60% 5%", border: "150 50% 90% / 150 80% 20%", foreground: "150 80% 27% / 150 80% 60%" }
+    warning: { surface: "48 100% 96% / 38 90% 6%", border: "45 93% 77% / 38 80% 25%", foreground: "32 95% 28% / 45 95% 62%" } # proposed; contrast-validated in EPIC-DES-002
+    destructive: { surface: "0 100% 97% / 0 100% 5%", border: "0 100% 92% / 0 100% 25%", foreground: "0 84.2% 42% / 0 100% 65%" }
 
   shapes:
     radius-outer: "32px" # Top-level Cards/Headers
-    radius-container: "24px" # Inner Sections/Wells — CONFLICT C1 (§11): live CSS --radius is 20px
+    radius-container: "20px" # Institutional: search bars, list containers, wells (C1 ratified 2026-12-11)
     radius-atomic: "12px" # Buttons/Inputs/Tabs (rounded-lg)
 
   typography:
@@ -117,9 +122,11 @@ Every route declares one archetype; each archetype defines required components, 
    | `valid` (green) | Present and passes validation | `border-success-border bg-success-surface` |
    | `optional` (grey) | Empty and not required | `border-border/60 bg-muted/40` |
    | `invalid` (red) | Required and empty (shown on load) or failed validation | `border-destructive/40 bg-destructive/5` |
-   | `drift` (brand) | Scanned value differs from the stored record | `border-brand-primary/40 bg-brand-surface` |
+   | `drift` (amber, legend label "Review") | Scanned value differs from the stored record and needs a human check | `border-warning-border bg-warning-surface` |
 
-   Colour is never the only signal: messages show after interaction or submit, and `data-validation-wash` is exposed for tests and assistive tooling. Forms auto-focus the first required field on mount. Every form, modal or wizard step that opts in MUST render `<FieldWashLegend />` beneath its section heading.
+   Colour is never the only signal: messages show after interaction or submit, and `data-validation-wash` is exposed for tests and assistive tooling. Forms auto-focus the first required field on mount. Every form, modal or wizard step that opts in MUST render `<FieldWashLegend />` beneath its section heading: Green = Complete, Grey = Optional, Red = Required / Invalid, Amber = Review.
+
+   *Why amber, not brand (C3):* the brand colour changes per persona and organisation (plum, Commission teal, Rental indigo), so a brand-coloured status would mean different things in different apps. Status colours are fixed suite-wide; brand colour is for identity and focus only.
 
 ## 6. Colors & Surface Law
 
@@ -137,7 +144,8 @@ Every route declares one archetype; each archetype defines required components, 
 
 ## 8. Shapes, Elevation & Document A4 Canvas
 
-- **Radius Hierarchy:** Sovereign / Outer (`32px`: top rail, main step cards), Institutional (see conflict C1: field containers, wells, selectors), Atomic (`12px`: primary action buttons, inputs, tabs). Atomic radii nest inside Sovereign radii.
+- **Radius Hierarchy:** Sovereign / Outer (`32px`: dashboards, modals, wizards, top rail, main step cards), Institutional (`20px`: search bars, list containers, wells, selectors), Atomic (`12px`: buttons, inputs, selects, tabs). Atomic radii nest inside Sovereign radii.
+- **Living showcase:** the visual reference is `design-system.html` (staged at `design-system/stitch/design-system.html`; generated from `tokens.json` once the package ships) and, in-app, the Super Admin page `/dev/design-system`, which must read the same tokens rather than hand-coded values.
 - **Blueprint Mode:** Staging previews use `slate-50` (Light) or `slate-950` (Dark) with `backdrop-blur-2xl`, isolating an `850px` fixed-width A4 document canvas with a soft `0.15` alpha shadow.
 
 ## 9. Button Icon Governance
@@ -150,13 +158,13 @@ Labelled buttons MUST NOT carry decorative or redundant icons (e.g. a leading `+
 - **Two-Tier Header:** uppercase muted category eyebrow + bold document number, to avoid prefix stutter.
 - **Light/Dark Mode Defense:** Declares `color-scheme: light dark` meta tags and CSS media queries.
 
-## 11. Open Conflicts (Ratify Before v2.0.0)
+## 11. Ratified Conflict Decisions (Colin, 2026-12-11)
 
-| ID | Conflict | Options |
+| ID | Conflict | Decision |
 | :--- | :--- | :--- |
-| C1 | Institutional radius: tokens say `24px`, but Invoice-Manager's live CSS sets `--radius: 1.25rem` (20px) and the input well token is `20px`. | (a) ratify 20px (matches what users see today); (b) keep 24px and migrate the CSS. |
-| C2 | Overlay rule: the v1.9.0 suite copy allowed `<Sheet>` for read-only drill-down; Invoice-Manager's later Single-Overlay Law forbids it. | This RC adopts the Single-Overlay Law (§3). Confirm. |
-| C3 | Amber `Review` wash appears in the `<FieldWashLegend />` description but not in the wash token table. | Add an `amber` wash token, or drop it from the legend. |
+| C1 | Institutional radius: tokens said `24px`; live CSS (`--radius: 1.25rem`) and the `/dev/design-system` Geometry Oracle use `20px`. | **20px.** Token corrected; no app change needed. |
+| C2 | Overlay rule: the v1.9.0 suite copy allowed `<Sheet>` for read-only drill-down; Invoice-Manager's Single-Overlay Law forbids it. | **Single-Overlay Law adopted suite-wide** (§3). |
+| C3 | "Review" appeared as amber in the legend text but was implemented as the brand-coloured `drift` wash, with no amber token. | **Add `warning-*` status tokens (amber)** and map `drift` / "Review" to them (§5). Applying this in Invoice-Manager is a *visible* change and ships as its own small follow-up, outside the zero-visual-change adoption epic. |
 
 ## 12. Do's and Don'ts
 
