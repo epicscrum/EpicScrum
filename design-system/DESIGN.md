@@ -202,6 +202,7 @@ Labelled buttons MUST NOT carry decorative or redundant icons (e.g. a leading `+
   | `detail` | any | never listed | never listed |
 
 - **Actions:** row or card click opens the detail Dialog. Secondary actions live in the row menu (`MoreHorizontal`): View, Edit, Copy, Share, then Delete last and separated.
+- **Column order:** each table has a **default order set in its field manifest**. Users may reorder columns by dragging the headers, with "Reset to default"; the order persists per user per table. `identity` always stays first and row actions always stay last (future improvement, `EPIC-UI-002`).
 - **Choosing roles:** use the entity's top tasks. What the user needs to identify, decide and act goes in the list; everything else goes to `detail`. Sensitive personal data (ID numbers, bank details) is always `detail` (POPIA).
 
 ## 15. Currency Display (Colin's scheme 2026-12-11; open points marked)
@@ -217,7 +218,8 @@ Labelled buttons MUST NOT carry decorative or redundant icons (e.g. a leading `+
   - (a) **No space after "R" at any size** (`R950`, `R9 999`, `R10k`).
   - (b) **Dot decimal mark** (`R11.52k`, `R12 450.00`).
   - (d) **Round half-up** in compact form (R11 523.40 → `R11.523k`; R1 245 600 → `R1.246m`).
-- **Still open:** (c) ledger tables on non-accountant pages: full rands with cents, or whole rands?
+  - (c) **Ledger tables show full rands and cents** (`R12 450.00`), on every page (from an accountant reviewer session).
+- **Totals row:** a ledger with monetary columns shows a footer row totalling the **filtered** rows (all pages, not just the visible one) in full rands and cents, labelled "Total (n items)". Specified in Invoice-Manager `EPIC-UI-002`.
 - Implemented once, as a shared formatter (`formatZar(value, context)`, contexts `document | accountant | ledger | kpi`) in `@epicscrum/sa-utils`; no app formats currency by hand.
 
 ## 12. Do's and Don'ts

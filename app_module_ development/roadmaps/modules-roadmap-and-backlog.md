@@ -37,6 +37,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `EPIC-DES-001` | Suite Design Constitution & Google Stitch Workflow | Phase 2 | P0 | **Ready (v2.0, 2026-12-11)** | Stitch is the design studio, never the source. Next: **Subtask 0 explore test** (T1–T7) using `DESIGN.md` v2.0.0-rc.1 + 6 Invoice-Manager screenshots; then seed the master project. |
 | `EPIC-DES-002` | `@epicscrum/design-canon` Source-of-Truth Package | Phase 2 | P0 | **Draft (2026-12-11)** | `DESIGN.md` + `tokens.json` → generated `theme.css` + Tailwind v3 preset + `archetypes.json` + `icons.json`, with zero-diff parity tests against Invoice-Manager. Gated by DES-001 T1/T4 and Invoice-Manager `EPIC-SUITE-001` Subtask A. |
+| `EPIC-UI-002` | DataTableEngine Totals Row & User Column Ordering (drag headers, persisted, default order) | Phase 3 | P2 | **Backlog (2026-12-11)** | Spec in Invoice-Manager `.agents/docs/epics/EPIC-ui-002-…`. Build in `@epicscrum/ui` after `EPIC-UI-001` extraction; needs `@dnd-kit` approval. |
 | `EPIC-TPL-001` | New-App Template (Next.js + canon preset + ui + wizard-kit + codesentry + e2e-harness + agent-framework) | Phase 3 | P1 | **Placeholder** | Scope after DES-002 ships; complements `templates/new-module`. |
 
 ---
