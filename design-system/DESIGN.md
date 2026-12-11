@@ -104,7 +104,7 @@ Unless the Product Owner approves an explicit architectural departure:
 
 ## 4. Page Archetypes
 
-Every route declares one archetype; each archetype defines required components, forbidden patterns, a layout contract and a canonical reference route. The catalogue (`archetypes.json`) is drafted in Invoice-Manager `EPIC-SUITE-001` Subtask A, ratified by Colin, and then shipped in `@epicscrum/design-canon`. Candidates: `dashboard`, `directory-ledger`, `capture-inbox`, `entity-wizard`, `detail-drilldown`, `report-summary`, `settings`, `public`. The visual catalogue is [`stitch/archetypes.html`](./stitch/archetypes.html) (draft v0.1). Reference routes are chosen after the Stitch per-route views (explore test T8).
+Every route declares one archetype; each archetype defines required components, forbidden patterns, a layout contract and a canonical reference route. The catalogue (`archetypes.json`) is drafted in Invoice-Manager `EPIC-SUITE-001` Subtask A, ratified by Colin, and then shipped in `@epicscrum/design-canon`. Candidates: `dashboard`, `directory-ledger`, `capture-inbox`, `entity-wizard`, `document-view`, `detail-drilldown`, `report-summary`, `settings`, `content`, `public`. (`document-view` and `content` were added from the as-is route inventory.) The visual catalogue is [`stitch/archetypes.html`](./stitch/archetypes.html) (draft v0.1). Reference routes are chosen after the Stitch per-route views (explore test T8).
 
 ## 5. Control Parity, Mobile Density & Validation Washes
 
@@ -213,11 +213,11 @@ Labelled buttons MUST NOT carry decorative or redundant icons (e.g. a leading `+
   - from R10 000, compact with up to three decimals, trailing zeros trimmed, lowercase suffix (`R10k`, `R11.52k`, `R999.999k`);
   - from R1 000 000, millions (`R1m`, `R1.245m`), up to `R999.999m`.
 - **Compacted values** expose the full amount in a `title` and an `aria-label`.
-- **Open points (confirm):**
-  - (a) Space after "R": the en-ZA locale standard puts a *non-breaking* space after R (`R 950,00`). Colin proposed a space only below R1 000. The recommendation is **no space at any size** (`R950`, `R9 999`, `R10k`), so a KPI row never mixes `R 950` with `R9 999` and `R10k`.
-  - (b) Decimal mark: the locale standard is a comma; the apps use a dot. The recommendation is to keep the **dot**, because `R11,52k` would read as a thousands separator.
-  - (c) Ledger tables on non-accountant pages: full rands with cents (as shown), or whole rands?
-  - (d) Rounding beyond three decimals in compact form (e.g. R11 523.40 → `R11.523k`; R1 245 600 → `R1.246m`): round half-up?
+- **Ratified 2026-12-11:**
+  - (a) **No space after "R" at any size** (`R950`, `R9 999`, `R10k`).
+  - (b) **Dot decimal mark** (`R11.52k`, `R12 450.00`).
+  - (d) **Round half-up** in compact form (R11 523.40 → `R11.523k`; R1 245 600 → `R1.246m`).
+- **Still open:** (c) ledger tables on non-accountant pages: full rands with cents, or whole rands?
 - Implemented once, as a shared formatter (`formatZar(value, context)`, contexts `document | accountant | ledger | kpi`) in `@epicscrum/sa-utils`; no app formats currency by hand.
 
 ## 12. Do's and Don'ts
