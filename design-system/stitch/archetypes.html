@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EpicScrum Page Archetypes v0.1 (draft for ratification)</title>
+<title>EpicScrum Page Archetypes v0.2 (Stitch Baseline 2026-12-13)</title>
 <!--
-  EpicScrum Suite — Page Archetype Catalogue (DRAFT v0.1, 2026-12-11)
-  Source: Invoice-Manager .agents/docs/reports/2026-12-11-suite-001-commission-drift-audit.md §3
-  Status: awaiting Colin's ratification; reference routes are chosen after the Stitch per-route views (T8).
+  EpicScrum Suite — Page Archetype Catalogue (v0.2, 2026-12-13)
+  Source: DESIGN.md v2.2.0-rc.1 + Commission (2026-12-11) & Rental (2026-12-13) drift audits
+  Status: Brand hierarchy, single generic login, Brand-Sync sidebar lockup, and neutral surface law ratified; reference routes finalised post-V1.
   Ships later as archetypes.json + generated page in @epicscrum/design-canon (EPIC-DES-002).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -272,7 +272,17 @@
         <tr><td class="mono">−1 200</td><td class="mono">−R1 200.00</td><td class="mono">−R1 200.00</td><td class="mono">−R1 200</td></tr>
       </tbody>
     </table>
-    <p class="muted">Shown with the recommended single "no space after R" rule. Open points are in the ratification notes.</p>
+    <p class="muted">Shown with the ratified "no space after R", dot decimal, and half-up rounding rules (ledgers show full rands &amp; cents).</p>
+  </section>
+
+  <!-- BRAND & LOGIN SHELL -->
+  <section class="arch" id="brand-shell">
+    <div class="arch-head"><h2>Brand hierarchy, generic login &amp; sidebar lockup (§16)</h2><span class="pill p-ok">Ratified 2026-12-13</span></div>
+    <ul>
+      <li><b>Single generic login:</b> Neutral <code>/login</code> screen with generic top-level squircle; resolves workspace from account (no multi-app launcher grid on standard login).</li>
+      <li><b>Sidebar identity lockup:</b> Uploaded logo or persona squircle fallback inside a Brand-Sync-aware <code>20px</code> container; shows business/person name + app/track name on desktop &amp; expanded mobile, collapsing to <b>logo-only</b> on tablet.</li>
+      <li><b>Surface guard:</b> Crisp neutral/white light surfaces and deep slate/navy dark grounds only (reject M3 pink <code>#FFF7FA</code> / <code>#161215</code>).</li>
+    </ul>
   </section>
 </div>
 </body>

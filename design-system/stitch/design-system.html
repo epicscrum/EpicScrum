@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>EpicScrum Suite Design System v2.0.0 — Stitch Seed</title>
+<title>EpicScrum Suite Design System v2.2.0-rc.1 — Stitch Seed</title>
 <!--
-  EpicScrum Suite Design System — static showcase (v2.0.0, 2026-12-11)
+  EpicScrum Suite Design System — static showcase (v2.2.0-rc.1, 2026-12-13)
   Source of truth: EpicScrum/design-system/DESIGN.md (moving to @epicscrum/design-canon, EPIC-DES-002).
   Token values copied from Invoice-Manager src/app/globals.css; warning-* added per C3.
   Hand-staged for the Stitch explore test. From DES-002 onwards this file is GENERATED from tokens.json: do not edit by hand.
@@ -130,7 +130,7 @@
 <body>
 <div class="page">
   <header style="margin-bottom: 24px;">
-    <p class="label" style="color: hsl(215.4 16.3% 47%);">EpicScrum Suite · Design Constitution v2.0.0</p>
+    <p class="label" style="color: hsl(215.4 16.3% 47%);">EpicScrum Suite · Design Constitution v2.2.0-rc.1</p>
     <h1>Institutional Trust through Modern Precision</h1>
     <p style="max-width: 760px; color: hsl(215.4 16.3% 40%);">Static showcase of the suite design tokens and core patterns, for Google Stitch. Light and dark are shown side by side; persona accents override the brand colour only. Status colours (info, success, warning, destructive) never change with persona.</p>
   </header>
@@ -312,7 +312,13 @@
       <div class="persona theme-light" data-persona="commission"><span class="label">Commission · Teal</span><div class="chip"></div></div>
       <div class="persona theme-light" data-persona="rental_host"><span class="label">Rental · Indigo</span><div class="chip"></div></div>
     </div>
-    <p class="micro" style="margin-top:12px;">Rules Stitch must respect: Dialog is the only overlay (no slide-over drawers); no native select or date inputs; no decorative icons on labelled buttons; directory pages use the ledger table pattern; create/edit flows use the step wizard; A4 document previews sit on an 850px canvas.</p>
+    <p class="micro" style="margin-top:12px;">Rules Stitch must respect: Dialog is the only overlay (no slide-over drawers); no native select or date inputs; no decorative icons on labelled buttons; directory pages use the ledger table pattern; create/edit flows use the step wizard; A4 document previews sit on an 850px canvas; keep crisp neutral/white light surfaces and deep slate/navy dark grounds (never pink-tinted #FFF7FA or #161215 surfaces); use the squircle icon hierarchy (generic top-level + login, persona-aligned inside workspaces) and Brand-Sync-aware sidebar lockup (business/person + app name on desktop/mobile; logo-only on collapsed tablet).</p>
+  </section>
+
+  <section class="panel theme-light" style="margin-top:24px;" aria-label="Brand hierarchy and login baseline">
+    <p class="label">§16 Brand hierarchy, single generic login &amp; Brand-Sync sidebar lockup (2026-12-13)</p>
+    <p class="micro" style="margin-top:8px;"><strong>Logo hierarchy:</strong> Generic top-level squircle on shared entry &amp; single generic <code>/login</code> (resolves workspace from account; no multi-app launcher grid). Persona squircles (<code>sme</code> #875985, <code>commission</code> #0F766E, <code>rental</code> #3730A3 clean base line; suite canon also holds <code>inventory</code> #B45309 &amp; <code>maintenance</code> #1E3A5F) inside each workspace.</p>
+    <p class="micro" style="margin-top:6px;"><strong>Sidebar lockup:</strong> Uploaded brand logo when set, else persona squircle; <code>rounded-[20px]</code> Brand-Sync-aware colour block showing logo + business/person name + app/track name on desktop &amp; expanded mobile, collapsing to <strong>logo-only</strong> on tablet.</p>
   </section>
 </div>
 </body>

@@ -87,22 +87,20 @@ For each Commission route, upload the **current** Commission screenshot and its 
 
 | # | Result (Yes / Partial / No) | Notes (what worked, what did not, screenshots saved where) |
 |---|---|---|
-| T1a DESIGN.md | | |
-| T1b HTML | | |
-| T1c Screenshots | | |
-| T2 Directory-ledger | | |
-| T3 Receipt capture | | |
-| T4 Token export | | |
-| T5 Dark / persona | | |
-| T6 Approval artefact | | |
-| T7 Off-canon violations | | |
-| T8 Per-route views | | Reference page per route: … |
+| T1a DESIGN.md | Partial | Stitch ingested tokens and typography (`Manrope` + `JetBrains Mono`) well, but introduced unapproved Material 3 pink-tinted light surfaces (`#FFF7FA`–`#EFE6EA`) and `#161215` dark ground (`epicscrum_suite_design_system.md`), which are **rejected**. |
+| T1b HTML | Yes | `design_tokens_typography/code.html`, `shared_login_app_launcher/code.html`, and `suite_home_dashboard/code.html` saved under `Output/`. |
+| T1c Screenshots | Yes | Six current-app PNGs + six Stitch squircle icon JPEGs saved under `Output/`. |
+| T2 Directory-ledger | Reference | `suite_home_dashboard/code.html` & `design_tokens_typography/code.html` kept as reference for H1 hierarchy, spacing, and mono typography. |
+| T3 Receipt capture | Partial | Visual/token alignment captured in `invoice_manager_antigravity_handoff_tokens.json.md`; app capture polish tracked in `SPRINT-2026-12-V1`. |
+| T4 Token export | Yes | Machine-readable CSS variables and token summary recorded in `Output/invoice_manager_antigravity_handoff_tokens.json.md` (`C1` 20px, `C2` Single-Overlay, `C3` `warning-*`, `formatZar`). |
+| T5 Dark / persona | Partial | Persona accents (`#0F766E`, `#3730A3`, `#B45309`, `#1E3A5F`) clean; M3 pink/plum-black surfaces rejected in favour of neutral/white light and deep slate/navy `#0F172A` dark surfaces. |
+| T6 Approval artefact | Yes | Selected elements ratified 2026-12-13: 4 Invoice Manager squircle icons (to vectorise to SVG; clean `rental_owner` bottom line), Brand-Sync-aware sidebar logo + business/person name + app name lockup (tablet logo-only fallback), and neutral single login adaptation. |
+| T7 Off-canon violations | Guarded | Watch-outs flagged: Material 3 pink surfaces (`#FFF7FA`) and multi-app launcher grid on standard single-account login (`shared_login_app_launcher` adapted to account-resolved routing). |
+| T8 Per-route views | Deferred | Reference pages & Rental drift audit carried into `SPRINT-2026-12-V1` Phase 1; `EPIC-DES-002` + `EPIC-SUITE-004` queued in Horizon B. |
 
-## 4. Recommendations (fill in after the session; Claude Code can draft from your notes)
+## 4. Recommendations (ratified 2026-12-13)
 
-- **(a) Seeding method:** …
-- **(b) Change-export method** (how an approved palette or layout change becomes a `@epicscrum/design-canon` PR): …
-- **(c) Screen Design Gate adjustments:** …
-- **(d) Reviewer checklist additions** (from T7): …
-
-When §3 and §4 are filled in, tell Claude Code. It will update EPIC-DES-001 and EPIC-DES-002, and confirm the `tokens.json` format against T1 and T4.
+- **(a) Seeding method:** Feed the finalised `DESIGN.md` (`v2.2.0-rc.1`), `design-system.html`, and `archetypes.html` back into Stitch as the locked baseline so every new app and page inherits the neutral surface law, squircle icon family, and sidebar lockup.
+- **(b) Change-export method** (how an approved palette or layout change becomes a `@epicscrum/design-canon` PR): Export CSS variable / `tokens.json` summary (`invoice_manager_antigravity_handoff_tokens.json.md` pattern), triage Apply / Reference / Reject against `DESIGN.md`, and land approved changes as a package PR (`EPIC-DES-002` in Horizon B).
+- **(c) Screen Design Gate adjustments:** Require Brand-Sync-aware sidebar lockup (user logo → persona squircle fallback; expanded business/person + app name on desktop/mobile; logo-only on collapsed tablet) and account-resolved single generic login.
+- **(d) Reviewer checklist additions** (from T7 / Output review): Explicitly reject Material 3 `#FFF7FA` pink-tinted light surfaces and `#161215` plum-black dark grounds; verify `rental_owner` SVG has no raster bumps on the base line; never show a multi-app launcher grid on single-workspace login.

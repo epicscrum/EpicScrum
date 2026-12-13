@@ -1,8 +1,8 @@
 ---
 name: EpicScrum Suite Design System
-version: 2.1.0-rc.1
-status: ACTIVE for §1–§12 (C1–C3 and the §13 header law ratified 2026-12-11); §14–§15 proposed, awaiting confirmation. Staged here until @epicscrum/design-canon ships.
-last_updated: 2026-12-11
+version: 2.2.0-rc.1
+status: ACTIVE for §1–§13 and §16 (C1–C3, header law, and Stitch brand/login/sidebar lockup ratified 2026-12-11/13); §14–§15 partly ratified, open points marked. Staged here until @epicscrum/design-canon ships.
+last_updated: 2026-12-13
 extracted_from: Invoice-Manager/docs/explanation/design.md (v1.9.0, incl. Control Parity, Single-Overlay Law and Rules 8–10)
 source_of_truth: "@epicscrum/design-canon (EPIC-DES-002). Google Stitch is the design studio, never the source (EPIC-DES-001)."
 
@@ -221,6 +221,26 @@ Labelled buttons MUST NOT carry decorative or redundant icons (e.g. a leading `+
   - (c) **Ledger tables show full rands and cents** (`R12 450.00`), on every page (from an accountant reviewer session).
 - **Totals row:** a ledger with monetary columns shows a footer row totalling the **filtered** rows (all pages, not just the visible one) in full rands and cents, labelled "Total (n items)". Specified in Invoice-Manager `EPIC-UI-002`.
 - Implemented once, as a shared formatter (`formatZar(value, context)`, contexts `document | accountant | ledger | kpi`) in `@epicscrum/sa-utils`; no app formats currency by hand.
+
+## 16. Brand Identity, Logo Hierarchy, Single Generic Login & Sidebar Lockup (ratified 2026-12-13)
+
+Ratified from the Google Stitch review (`STITCH-EXPLORE-TEST.md`):
+
+- **Logo Hierarchy (Crisp Vector Squircle Marks):**
+  - **Generic / Top-Level & Shared Login (`suite_logo_generic_login`):** Plum squircle combining a document, paper plane, and 4-tile suite grid. Used as the generic top-level Invoice Manager mark and on the single login screen.
+  - **Persona / App-Aligned Marks:**
+    - Invoice Manager SME (`invoice_manager_sme`): Plum `#875985` squircle (document + plane + tick).
+    - Commission Earner (`commission_earner`): Teal `#0F766E` squircle (receipt + upward growth arrow).
+    - Rental Owner (`rental_owner`): Indigo `#3730A3` squircle (house outline + folded page corner; vectorised cleanly without the two raster bumps on the bottom horizontal line).
+    - Suite Canon Future Apps: Inventory (`#B45309` amber box + tag) and Building Maintenance (`#1E3A5F` navy house + spanner).
+- **Single Generic Login Window:**
+  - Each suite domain keeps one neutral login screen branded with the generic top-level squircle.
+  - Signing in resolves and loads the user's entitled persona/workspace from the account entered (drop the Stitch multi-app launcher grid on standard login; surface a switcher only when an account spans multiple workspaces).
+- **Brand-Sync-Aware Sidebar Identity Lockup (adopted from `suite_home_dashboard`):**
+  - Renders the user's uploaded brand logo when present; otherwise defaults to the respective persona/app squircle logo.
+  - **Desktop & Expanded Mobile Drawer:** Centred `rounded-container` (`20px`) lockup card with a Brand-Sync-aware colour block/border (`--brand-primary`), displaying the logo + **business name or person's name** (bold) + **app/track name** (uppercase `label-sm`).
+  - **Collapsed Tablet Sidebar:** Falls back cleanly to **just the logo** (no clipped text or track badge).
+- **Surface Law Guard (Stitch M3 Rejection):** Reject Material 3 pink-tinted light surfaces (`#FFF7FA`, `#FBF1F5`, `#F5EBF0`, `#EFE6EA`) and plum-black dark ground (`#161215`); retain crisp neutral/white light surfaces and deep slate/navy (`#0F172A`) dark surfaces.
 
 ## 12. Do's and Don'ts
 
