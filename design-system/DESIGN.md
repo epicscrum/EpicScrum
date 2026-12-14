@@ -237,7 +237,8 @@ Ratified from the Google Stitch review (`STITCH-EXPLORE-TEST.md`):
   - Each suite domain keeps one neutral login screen branded with the generic top-level squircle.
   - Signing in resolves and loads the user's entitled persona/workspace from the account entered (drop the Stitch multi-app launcher grid on standard login; surface a switcher only when an account spans multiple workspaces).
 - **Brand-Sync-Aware Sidebar Identity Lockup (adopted from `suite_home_dashboard`):**
-  - Renders the user's uploaded brand logo when present; otherwise defaults to the respective persona/app squircle logo.
+  - Top app header uses the **Invoice Manager SME** squircle for SME workspaces and the **Generic** top-level squircle for Commission Earner and Rental Owner workspaces.
+  - Workspace identity lockup: for **SME**, renders the user's uploaded brand logo when present, otherwise falls back to the SME squircle; for **Commission Earner** and **Rental Owner**, always renders their persona squircle (never an uploaded logo).
   - **Desktop & Expanded Mobile Drawer:** Centred `rounded-container` (`20px`) lockup card with a Brand-Sync-aware colour block/border (`--brand-primary`), displaying the logo + **business name or person's name** (bold) + **app/track name** (uppercase `label-sm`).
   - **Collapsed Tablet Sidebar:** Falls back cleanly to **just the logo** (no clipped text or track badge).
 - **Surface Law Guard (Stitch M3 Rejection):** Reject Material 3 pink-tinted light surfaces (`#FFF7FA`, `#FBF1F5`, `#F5EBF0`, `#EFE6EA`) and plum-black dark ground (`#161215`); retain crisp neutral/white light surfaces and deep slate/navy (`#0F172A`) dark surfaces.
