@@ -62,6 +62,7 @@
 | `EPIC-CS-003` | Shared Rule-Pack Expansion (`pom_scope_bypass`, POPIA & `tenant-and-compliance`) | Phase 3 | P1 | **Queued** | Add `structure.pom_scope_bypass`, POPIA/PII static checks, and `tenant-and-compliance` skill. |
 | `EPIC-CS-004` | `modern-web-guidance` + `wcag-ui-craft` Skills & `modernWeb` Rules | Phase 3 | P1 | **Queued** | Vendor `modern-web-guidance` + author `wcag-ui-craft` skill + `modernWeb` static rule pack. |
 | `EPIC-CS-005` | `nextjs-react-perf` & `ts-resilience-contracts` Skills + Plugin Bridges | Phase 3 | P1 | **Queued** | Author `nextjs-react-perf` and `ts-resilience-contracts` skills + plugin adapter briefs. |
+| `EPIC-CS-006` | Phase 4 Security Gate: Attack-Surface Manifest & 18 Static Security Rules | Phase 3 | P0 | **Done (`v3.2.0` local)** | Implemented in `epicscrum/codesentry` (`3.2.0`) per [phase4-security-gate-spec.md](../phase4-security-gate-spec.md): emits `attack-surface-manifest.json` (`--manifest`) and enforces all 18 static security rules (40 loaded rules, 0 drift; 23/23 tests pass). Pending push & publish. |
 
 ---
 

@@ -31,7 +31,7 @@ Its core architectural rule is **Invariant Core + Swappable Topology Profile**:
    A work item can only transition to `COMPLETED` when every configured binary gate exits `0`:
    - `DISPATCH.json` schema valid
    - `git diff --name-only` strictly within `allowed_files`
-   - `@epicscrum/codesentry scan` clean (including newly synced security/quality rules)
+   - `@epicscrum/codesentry scan` clean (including newly synced security/quality rules; for `develop` → `main` promotions, attach the attack-surface manifest and pass the [Phase 4 Two-Layer Security Gate](./phase4-security-gate-spec.md))
    - `tsc --noEmit` clean
    - `@epicscrum/testing` Vitest unit suite pass
    - `@epicscrum/testing` Playwright Loop 1 (builder targeted) / Loop 2 (full gate + evidence bundle) pass

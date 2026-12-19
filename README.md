@@ -32,6 +32,7 @@ Central governance, architecture blueprints, standardized `ecosystem:sync` tooli
 - [Functional Scoping: Apps & Modules](app_module_%20development/functional-scoping-apps-and-modules.md)
 - [Agent Framework Spec](app_module_%20development/agent-framework-spec.md)
 - [Playwright & Vitest Testing Spec](app_module_%20development/testing-playwright-spec.md)
+- [Phase 4 Two-Layer Security Gate Spec](app_module_%20development/phase4-security-gate-spec.md)
 - [Hardware Capture Spec](app_module_%20development/hardware-capture-specification.md)
 - [Modules Roadmap & Backlog](app_module_%20development/roadmaps/modules-roadmap-and-backlog.md)
 - [Apps Roadmap & Backlog](app_module_%20development/roadmaps/apps-roadmap-and-backlog.md)

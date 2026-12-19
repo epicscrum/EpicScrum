@@ -39,6 +39,7 @@ To avoid combinatorial explosion (`Pages × Viewports × Themes × Brand Sync`) 
 3. **Seeded Stratified Rotation (Non-Critical Pages):**
    - A deterministic seed (defaulting to release tag or `YYYY-MM-DD`, recorded in `run-manifest.json` and replayable via `--seed=<value>`) assigns each non-critical page a rotated `(viewport, theme, brandSync)` tuple.
    - Across consecutive releases, 100% of the Cartesian matrix is covered without blowing the 30-minute single-worker budget.
+4. **Companion Phase 4 Security Gate:** Before `develop` → `main` promotion, deploy updated Firestore/Storage rules to staging *prior* to Tier B and complete the [Phase 4 Two-Layer Security Gate](./phase4-security-gate-spec.md) (`@epicscrum/codesentry` manifest + read-only `security-audit` / `firebase-security-rules-auditor`, zero open `P0`/`P1`).
 
 ---
 
