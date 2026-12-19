@@ -2,3 +2,12 @@ node_modules/
 dist/
 .env*
 *.tsbuildinfo
+
+# Google Stitch working exports & input screenshots (studio, not source)
+design-system/stitch/Output/
+design-system/stitch/Commision Earner.png
+design-system/stitch/Dashboard.png
+design-system/stitch/Expenses.png
+design-system/stitch/Organisation template.png
+design-system/stitch/Quotations.png
+design-system/stitch/Rental Owner.png
