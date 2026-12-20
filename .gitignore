@@ -11,3 +11,6 @@ design-system/stitch/Expenses.png
 design-system/stitch/Organisation template.png
 design-system/stitch/Quotations.png
 design-system/stitch/Rental Owner.png
+
+# Local, untracked per-app settings for @epicscrum/* package installation (back up to Google Drive; never commit)
+local-app-configs/
