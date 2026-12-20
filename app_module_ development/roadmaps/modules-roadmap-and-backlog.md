@@ -1,6 +1,6 @@
 # Modules Roadmap & Initial Backlogs (14 Modules + Design System)
 
-**Status:** Groomed (`2026-12-07`)  
+**Status:** Groomed (`2026-12-20`)  
 **Original Baseline:** `2026-11-17`  
 **Schema:** [epic-backlog-schema.md](../epic-backlog-schema.md)
 
@@ -13,9 +13,9 @@
 | Package | Version | GitHub Repo | Status |
 | :--- | :--- | :--- | :--- |
 | `@epicscrum/address-input` | `1.0.1` | `epicscrum/address-input` (Public) | Published (OIDC) |
-| `@epicscrum/e2e-harness` | `1.0.1` | `epicscrum/e2e-harness` (Public) | Published (OIDC) |
+| `@epicscrum/e2e-harness` | `1.2.0` | `epicscrum/e2e-harness` (Public) | Tagged `v1.2.0` (OIDC publish) |
 | `@epicscrum/agent-framework` | `1.0.1` | `epicscrum/agent-framework` (Public) | Published (OIDC) |
-| `@epicscrum/codesentry` | `3.0.0` | `epicscrum/codesentry` (Public) | Published (OIDC) |
+| `@epicscrum/codesentry` | `3.2.0` | `epicscrum/codesentry` (Public) | Published (OIDC) |
 | `@epicscrum/sa-utils` | `1.0.1` | `epicscrum/sa-utils` (Public) | Published (OIDC) |
 | `@epicscrum/firebase-tenancy` | `1.0.1` | `epicscrum/firebase-tenancy` (Public) | Published (OIDC) |
 | `@epicscrum/wizard-kit` | `1.0.1` | `epicscrum/wizard-kit` (Public) | Published (OIDC) |
@@ -24,7 +24,7 @@
 | `@epicscrum/offline-sync` | `1.0.1` | `epicscrum/offline-sync` (Public) | Published (OIDC) |
 | `@epicscrum/testing` | `1.0.1` | `epicscrum/testing` (Public) | Published (OIDC) |
 | `@epicscrum/ui` | `1.0.1` | `epicscrum/ui` (Public) | Published (OIDC) |
-| `@epicscrum/document-capture` | `1.0.0` | `epicscrum/document-capture` (Public) | Published (OIDC) |
+| `@epicscrum/document-capture` | `1.2.0` | `epicscrum/document-capture` (Public) | Published (OIDC) |
 | `@epicscrum/omnivision-document-scanner` | `1.0.0` | `epicscrum/OmniVision-AI` (Private) | Published (OIDC) |
 
 ---
@@ -62,7 +62,7 @@
 | `EPIC-CS-003` | Shared Rule-Pack Expansion (`pom_scope_bypass`, POPIA & `tenant-and-compliance`) | Phase 3 | P1 | **Queued** | Add `structure.pom_scope_bypass`, POPIA/PII static checks, and `tenant-and-compliance` skill. |
 | `EPIC-CS-004` | `modern-web-guidance` + `wcag-ui-craft` Skills & `modernWeb` Rules | Phase 3 | P1 | **Queued** | Vendor `modern-web-guidance` + author `wcag-ui-craft` skill + `modernWeb` static rule pack. |
 | `EPIC-CS-005` | `nextjs-react-perf` & `ts-resilience-contracts` Skills + Plugin Bridges | Phase 3 | P1 | **Queued** | Author `nextjs-react-perf` and `ts-resilience-contracts` skills + plugin adapter briefs. |
-| `EPIC-CS-006` | Phase 4 Security Gate: Attack-Surface Manifest & 18 Static Security Rules | Phase 3 | P0 | **Done (`v3.2.0` local)** | Implemented in `epicscrum/codesentry` (`3.2.0`) per [phase4-security-gate-spec.md](../phase4-security-gate-spec.md): emits `attack-surface-manifest.json` (`--manifest`) and enforces all 18 static security rules (40 loaded rules, 0 drift; 23/23 tests pass). Pending push & publish. |
+| `EPIC-CS-006` | Phase 4 Security Gate: Attack-Surface Manifest & 18 Static Security Rules | Phase 3 | P0 | **Done (`v3.2.0`)** | Implemented in `epicscrum/codesentry` (`3.2.0`, `0cf7580`) per [phase4-security-gate-spec.md](../phase4-security-gate-spec.md): emits `attack-surface-manifest.json` (`--manifest`) and enforces all 18 static security rules (40 loaded rules, 0 drift; 23/23 tests pass). Tagged `v3.2.0`, pushed, and published to npm via OIDC. Follow-up: replace `examples/invoice-manager-reference/` with a generic example. |
 
 ---
 
@@ -70,7 +70,7 @@
 
 | Epic ID | Title | Phase | Priority | Status | Key Deliverables |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `EPIC-E2E-001` | Extract `@epicscrum/e2e-harness` (`e2e-select`, Lanes, Guard, Seeder, Faker) | Phase 2 | P0 | **Done (`v1.0.1`)** | 3-tier selector, Pools + Lanes, run-guard, seeder contract, deterministic ZA faker, multi-pass CI isolation. |
+| `EPIC-E2E-001` | Extract `@epicscrum/e2e-harness` (`e2e-select`, Lanes, Guard, Seeder, Faker) | Phase 2 | P0 | **Done (`v1.2.0`)** | 3-tier selector, Pools + Lanes, run-guard, seeder contract, deterministic ZA faker, multi-pass CI isolation. `v1.1.0` added 4-branch model, `branch-guard`, `preflight`, and non-vacuous gates; `v1.2.0` added parameterised `./gmail-inbox` QA sign-up email helper (16/16 tests). |
 | `EPIC-TST-001` | `@epicscrum/testing` Scaffold (`./vitest`, `./playwright`, `./fixtures`) | Phase 2 | P0 | **Done (`v1.0.1`)** | `createFakeFirestore`, `BasePage` POM, `waitForDoubleAnchor`, `toggleDarkClassInPlace`. |
 | `EPIC-TST-002` | Full Tier A (`≤15m`) & Tier B (`≤30m`) Seeded Stratified Runner | Phase 2 | P0 | **Queued** | Port seeded stratified sampler (`--seed`), Brand Sync toggler, and Loop 1 scoped runner into `@epicscrum/testing`. |
 | `EPIC-TST-003` | Epic-Grouped Evidence Bundles (`00-viewport-sweep/`, `run-manifest.json`, `index.html`) | Phase 2 | P0 | **Queued** | Port structured HTML report + console/4xx gate into `@epicscrum/testing`. |
@@ -97,8 +97,8 @@
 
 | Epic ID | Title | Phase | Priority | Status | Key Deliverables |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `EPIC-DC-001` | Documentation, Contract Tests & Governance Onboarding | Phase 2 | P1 | **Queued** | Author `README.md`, adopt `@epicscrum/codesentry`, add Vitest suite + OIDC `smoke` check. |
-| `EPIC-DC-002` | Schema-Aware Preflight Hints & Client Quality Gate | Phase 2 | P1 | **Queued** | Accept target OmniVision schema/mode hints; expose blur/lighting/page-count preflight checks. |
+| `EPIC-DC-001` | Documentation, Contract Tests & Governance Onboarding | Phase 2 | P1 | **Done (`v1.1.0`)** | `README.md`, Vitest suite (`tests/document-capture.test.ts`, `tests/retry-backoff.test.ts`), and ESM `smoke` check shipped. |
+| `EPIC-DC-002` | Schema-Aware Preflight Hints & Client Quality Gate | Phase 2 | P1 | **Done (`v1.2.0`)** | `src/preflight.ts` shipped in `v1.1.0`; `computeFilesSha256Hex` and `src/retry-backoff.ts` shipped in `v1.2.0` (7/7 tests pass, consumer-specific JSDoc comments softened at `f819bff`). |
 | `EPIC-DC-003` | Auto-Crop, Multi-Page PDF Splitting & Offline Queue | Phase 3 | P2 | **Queued** | Perspective/edge crop, PDF page splitting, and IndexedDB offline resilience (`@epicscrum/offline-sync`). |
 
 ---
