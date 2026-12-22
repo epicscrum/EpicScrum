@@ -47,21 +47,22 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
   3. `sync` writes the correct entry for every enabled provider × harness pair:
      - **`claude-code`:** `.mcp.json` → `mcpServers.<name> = { "type": "http", "url": … }`
      - **`vscode`** (Copilot): the same root `.mcp.json` and the same entry, because that is VS Code's native format. It is written once, even when both harnesses are enabled. The legacy `.vscode/mcp.json` is deprecated (removal February 2027) and is not written.
-     - **`gemini-cli`:** `.gemini/settings.json` → `mcpServers.<name> = { "httpUrl": … }`
+     - **`antigravity-cli`** (`agy`): `.agents/mcp_config.json` → `mcpServers.<name> = { "serverUrl": … }`. `httpUrl` and `sseUrl` are not supported there. Workspace config stays blocked in Restricted Mode until the workspace is trusted, so `init` prints a hint.
+     - **`gemini-cli`** (legacy, replaced by Antigravity CLI on 2026-06-18): `.gemini/settings.json` → `mcpServers.<name> = { "httpUrl": … }`. Kept for users who have not migrated. A repo can enable either or both.
      - **`codex`:** `.codex/config.toml` → `[mcp_servers.<name>]` with `url = …`, inside `# BEGIN/END @epicscrum/agent-framework` comment markers. Codex loads this only for trusted projects, so `init` prints a hint.
-     - **`cursor`:** `.cursor/mcp.json` → `mcpServers.<name> = { "url": … }`. **Unverified, gated on Subtask 0 (see §5).** Ships only if confirmed from Cursor's own docs.
   4. **Non-clobbering merge:** entries the framework does not own (user or other-package servers, other settings keys) are preserved byte-for-byte in meaning. Re-running `sync` with no changes produces zero `git diff`.
   5. **Ownership and removal:** owned entries are recorded in `.epicscrum/sync-manifest.json`. When a provider or harness is disabled, `sync` removes only the entries it owns. A user-modified owned entry triggers a warning and is not overwritten unless `--force` is passed (spec §4.4).
   6. **No secrets on disk:** the `context7` entry never contains a literal key. Each harness uses its own env-var mechanism:
      - **Claude Code / VS Code (`.mcp.json`):** `"headers": { "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}" }`, which is confirmed to expand in `url` and `headers`.
      - **Codex:** `env_http_headers = { CONTEXT7_API_KEY = "CONTEXT7_API_KEY" }` (header name → env var name).
-     - **Gemini CLI:** header expansion is not documented, so `context7` is skipped for this harness until it is confirmed.
+     - **Antigravity CLI and Gemini CLI:** env expansion in `headers` is not documented for their config files, so `context7` is skipped for these harnesses and `init` prints a hint, until it is confirmed.
 
      A test asserts that no literal key value is ever emitted.
   7. **Endpoint allowlist:** endpoints come only from the built-in registry. Config can enable or disable registry providers but cannot inject arbitrary URLs.
   8. **Agent rules:**
      - Detailed per-provider rules are written to `.agents/managed/agent-framework/docs-mcp.md`, for example: "Before writing Gemini API code, call `gemini_search_docs` / `gemini_get_doc`; use `@google/genai`, not legacy SDKs."
      - The `AGENTS.md` managed block gains one pointer line, so the block stays within 2–3 lines.
+  8b. **Antigravity rules:** Antigravity CLI reads `AGENTS.md` natively, so it needs no import. Rules content must stay under its limits (24,000 bytes per file, 20,000-token always-on budget), and a test asserts the generated `AGENTS.md` block and `docs-mcp.md` stay below them.
   9. **Claude reachability:** if the `claude-code` harness is enabled, `CLAUDE.md` contains an `@AGENTS.md` import line inside a managed block. `CLAUDE.md` is created if absent, and the user's own content is never rewritten.
   10. `validate` gains a `docs_mcp` check: every enabled provider × harness entry is present and matches the registry. `validate --online` additionally confirms each no-auth endpoint is reachable, and skips `context7` when no key is set.
   11. `init` prints follow-up hints it does not run itself:
@@ -101,7 +102,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 - **Constraints:**
   - **No new runtime dependencies.** Write JSON with `JSON.stringify(…, null, 2)` and preserve existing key order. Write the Codex TOML section as a marker-delimited text block, which needs no TOML library.
   - **No `postinstall` writes** (spec §4.3). Provisioning happens only through explicit `init`, `switch` or `sync`.
-  - **Project scope only.** Never write to user-global config (`~/.claude.json`, `~/.gemini/`, `~/.codex/`, `~/.cursor/`).
+  - **Project scope only.** Never write to user-global config (`~/.claude.json`, `~/.gemini/`, `~/.codex/`, `~/.gemini/config/`).
   - **Antigravity is out of scope for v1.** It uses a plugin install (`agy plugin install https://github.com/google-gemini/gemini-skills`) rather than a project config file, so `init` documents it as a hint only.
   - **Malformed JSON in a target file aborts `sync`** for that file with a clear error. Never overwrite a file that fails to parse.
 
@@ -109,11 +110,11 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 3. Atomic Subtasks (1–3 Turn Units)
 
-- [x] **0. Verify external contracts (2026-12-22).** Results are in §5. Open items carried into the build: Cursor's schema and Claude Code Docs tool names.
+- [x] **0. Verify external contracts (2026-12-22).** Results are in §5. Antigravity CLI was researched on 2026-12-22 as a follow-up. Open items carried into the build: Claude Code Docs tool names, Antigravity `type` key and header env expansion, and whether `agy` reads `.gemini/settings.json` at runtime.
 - [ ] **1. Provider registry.** Add `src/docs/providers.ts` with a typed, frozen table of `{ id, serverName, url, auth: "none" | { envVar }, detect: string[] }`.
 - [ ] **2. Config schema.** Add `DocsConfigSchema` (`providers`, `harnesses`, `autoDetect`) as an optional field on `AgentFrameworkConfigSchema`. Unknown provider or harness IDs are rejected. Add schema tests for the v1.0.x config passing without `docs`.
 - [ ] **3. Dependency auto-detect.** Add `src/docs/detect.ts`, which reads `package.json` dependencies plus `requirements.txt` / `pyproject.toml` (substring match is enough) and returns the provider IDs to enable.
-- [ ] **4. Harness writers.** Add `src/docs/harnesses.ts`, with one pure `(existingText | null, ownedEntries) → nextText` function per harness, so it can be unit-tested without a filesystem. Cover the JSON writers (Claude Code, Gemini CLI, VS Code, Cursor) and the marker-block TOML writer (Codex).
+- [ ] **4. Harness writers.** Add `src/docs/harnesses.ts`, with one pure `(existingText | null, ownedEntries) → nextText` function per harness, so it can be unit-tested without a filesystem. Cover the JSON writers (`.mcp.json` shared by Claude Code and VS Code, Antigravity CLI, Gemini CLI) and the marker-block TOML writer (Codex).
 - [ ] **5. Ownership manifest.** Add `src/docs/manifest.ts`, which reads and writes the `agent-framework.mcp` section of `.epicscrum/sync-manifest.json`, recording `{ file, key, hash }` per owned entry. It handles add, update, remove and drift detection with a `--force` override. Keep the format compatible with the wider sync-manifest design in spec §4.4.
 - [ ] **6. Rules and imports.**
   - Generate `.agents/managed/agent-framework/docs-mcp.md` from the enabled providers.
@@ -165,13 +166,16 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 | Gemini CLI | **`httpUrl` confirmed** for streamable HTTP (`url` is SSE). `headers` is supported. Env expansion is documented only for the `env` block, not `headers`. **The docs site banner says Gemini CLI was replaced by Antigravity CLI on 2026-06-18.** Re-check which config surface is current before shipping this writer. | `github.com/google-gemini/gemini-cli` docs, `geminicli.com/docs/tools/mcp-server/` |
 | Codex | **Confirmed.** Project `.codex/config.toml` is supported but loaded only for trusted projects. HTTP servers use `[mcp_servers.<name>]` with `url`; secrets go through `bearer_token_env_var` or `env_http_headers`. No `${...}` interpolation in TOML. | `learn.chatgpt.com/docs/extend/mcp`, `/docs/config-file/config-basic` (moved from `developers.openai.com`) |
 | VS Code | **Changed.** `.vscode/mcp.json` is the deprecated format (removal February 2027). Native Copilot config is root `.mcp.json` with `mcpServers`, the same file Claude Code uses. `${VAR}` / `${VAR:-default}` work in HTTP headers there. | `code.visualstudio.com/docs/agents/reference/mcp-configuration` |
-| Cursor | **Unconfirmed.** `cursor.com/docs/context/mcp` redirects to an unrelated host and `docs.cursor.com` redirects to the docs index. Cursor's own docs were not reached. | n/a |
+| Antigravity CLI (`agy`) | **Confirmed.** Project config is `.agents/mcp_config.json` (user: `~/.gemini/config/mcp_config.json`) with a top-level `mcpServers`. Remote servers use `serverUrl` (`url` also works). `httpUrl` and `sseUrl` are explicitly unsupported. Reads `AGENTS.md` and `GEMINI.md` natively. `agy plugin import gemini` migrates old Gemini CLI settings. **Unconfirmed:** a `type` key in the file, env expansion in user or workspace `headers`, and whether `agy` reads `.gemini/settings.json` at runtime. | `antigravity.google/docs/mcp`, `/docs/rules`, `/docs/cli/gcli-migration`, `/docs/plugins` |
+| Cursor | **Dropped from v1 by decision (2026-12-22).** Its docs were not reachable. Revisit in a later epic. | n/a |
 
 **Consequences applied above:**
 - VS Code and Claude Code share one `.mcp.json` write, so there is one fewer writer.
 - Provider detection now routes the Agent SDK to `claude-code`, not `claude-platform`.
-- Cursor ships only after its schema is confirmed. A fresh look at Cursor's docs is the first step of Subtask 4.
-- The Gemini CLI writer waits on a currency check, because of the Antigravity replacement notice.
+- Cursor is out of v1. The harness enum is `claude-code`, `vscode`, `antigravity-cli`, `gemini-cli`, `codex`.
+- Antigravity CLI is the primary Google harness. The Gemini CLI writer is kept as a legacy option, and the two are separate harness IDs because their schemas differ (`serverUrl` vs `httpUrl`).
+- The writer emits only `serverUrl` and `headers` for Antigravity, so it does not depend on the unconfirmed `type` key.
+- Antigravity plugins (`agy plugin install`) stay a printed hint, not something the framework runs.
 - The `context7` secret mechanism is per harness, as in Success Criterion 6.
 
 ---
