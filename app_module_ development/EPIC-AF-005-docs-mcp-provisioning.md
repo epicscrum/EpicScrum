@@ -2,7 +2,7 @@
 
 > **Priority:** P1
 > **Phase:** Phase 3
-> **Status:** READY_FOR_AUDIT
+> **Status:** COMPLETED
 > **Dependencies:** [EPIC-AF-002]
 > **Target Branch:** `feature/epic-af-005-docs-mcp-provisioning`
 > **Implementing Repo:** `epicscrum/agent-framework`
@@ -85,9 +85,11 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
     "src/managed-block.ts",
     "tests/**",
     "README.md",
-    "package.json"
+    "package.json",
+    "package-lock.json"
   ]
   ```
+  *(Note: `"package-lock.json"` was added retroactively at closure for the `vitest` `^4.1.12` bump and the `1.1.0`/`1.1.1` release version bumps.)*
 - **Forbidden Touches:**
   ```json
   [
@@ -141,7 +143,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 4. Binary Loop Validation Gates (Exit Code 0)
 
-- [ ] `DISPATCH.json` schema valid
+- [x] `DISPATCH.json` schema valid — **N/A (owner waiver):** no `DISPATCH.json` was created for this epic; all other gates were verified individually (see §4 and §7). Formal `agent-framework validate --loop=1` run was not executed.
 - [x] `git diff --name-only` strictly within `allowed_files` (verified against `main`: 24 files, all under the allowed globs)
 - [x] `npx @epicscrum/codesentry scan`: 0 errors, 2 warnings that already exist on `main` (`orphan_check` on the bin entry `src/cli.ts`, `missing_role_suffix` on `src/schemas.ts`). Phase 4 security rules: see Delivery Notes. The attack-surface manifest (`--manifest`) was generated and has no outbound-request category, so the new remote-MCP egress cannot be declared there (see Delivery Notes).
 - [x] `npx tsc --noEmit` clean (`npm run typecheck`)
@@ -245,3 +247,5 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 - Antigravity CLI: a Gemini review against the docs (not a real install) confirmed there is no `type` key, no header env expansion, and that `agy` does not read `.gemini/settings.json` at runtime. Context7 stays skipped for Antigravity and Gemini CLI. This is docs-only evidence; see the real-install verification above for what was exercised.
 - Codex 0.179.0 and Antigravity CLI 1.6.1 were exercised on a real install (see above). The unverified items listed there remain open.
 - Human gate (`pre-merge`): review, merge, version bump and publish are done. `@epicscrum/agent-framework@1.1.0` was published on 2026-12-22 from tag `v1.1.0` (release commit `25d3cad`) by the publish workflow with provenance, and the consumer-notify job ran. The GitHub release https://github.com/epicscrum/agent-framework/releases/tag/v1.1.0 carries the zod peer-range note. The registry returned 404 for about a minute after the workflow finished, then served 1.1.0 with `latest` pointing at it. 1.1.1 followed the same flow and is now `latest`.
+
+**Closure (2026-12-22 — Human owner waiver):** Closed as `COMPLETED` by repo owner after PR #1 (`e7e3082`), PR #2 (`6082b2e`), and published `v1.1.1` (`7031294`). Formal Binary Loop Validation Gate was not run because no `DISPATCH.json` existed; `package-lock.json` was added to Allowed Files retroactively for the `vitest` and version bumps. Unverified real-install items above (a `geminiDocs` tool call succeeding, Antigravity `Ask` / `mcp(<server>/*)` allow rule and untrusted-workspace behavior, legacy Gemini CLI writer, Claude Code, and VS Code), the accepted `GHSA-mrhx-c7xc-m3w5` dev-only advisory, and the `codesentry` command mismatch remain documented open follow-ups. The mismatch: `validator.ts` runs `npx codesentry scan`, but `codesentry` is not a dependency of `agent-framework`, so on the machine used for this epic it resolved to a separately installed `codesentry` 0.4.0 (153 findings on `src`) rather than `@epicscrum/codesentry`, which this epic's gate item used (0 errors, 2 existing warnings). The validator should invoke `@epicscrum/codesentry` explicitly. The closure was reviewed against the repo state on 2026-12-22 and the waiver wording was drafted with a second-opinion review (Gemini).
