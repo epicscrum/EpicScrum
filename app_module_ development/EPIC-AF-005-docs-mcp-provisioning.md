@@ -193,7 +193,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 7. Delivery Notes (2026-12-22)
 
-**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, not pushed or merged. Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning).
+**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, not pushed or merged. Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes).
 
 **Departures from the plan**
 - **Writers split across files.** Subtask 4's `harnesses.ts` became `harnesses.ts` (targets, entry builders, dispatcher) plus `merge.ts`, `json-writer.ts` and `toml-writer.ts`.
@@ -206,8 +206,16 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 **Verified during delivery**
 - The three no-auth endpoints answer a credential-free `GET` with HTTP 405, not 401 or 403. This confirms the Claude Platform Docs server needs no auth.
 
+**Second-opinion review (Gemini) and fixes, commit `afee00c`**
+- Adoption: an identical pre-existing entry is no longer claimed, so disabling docs cannot delete it.
+- `validate` now fails on an invalid `docs` section, and on an unparseable config when owned entries exist.
+- Python detection reads requirement names only, so comments, descriptions and extras no longer enable providers.
+- Managed blocks keep CRLF endings. A Codex table header with a trailing comment counts as a user edit.
+- Antigravity asks before running MCP tools by default. The rules file and `init`/`sync` hints now say to allow `mcp(<server>/*)` for unattended runs.
+- 17 tests added (139 total).
+
 **Open items**
 - The remote-MCP egress is **not** declared in a CodeSentry attack-surface manifest (`--manifest`). The scan above did not run Phase 4 rules against it, so this gate item is only partly covered. Follow up before release.
-- Antigravity CLI: the `type` key, header env expansion and whether `agy` reads `.gemini/settings.json` remain unconfirmed. Context7 is skipped for Antigravity and Gemini CLI as a result.
+- Antigravity CLI: a Gemini review against the docs (not a real install) confirmed there is no `type` key, no header env expansion, and that `agy` does not read `.gemini/settings.json` at runtime. Context7 stays skipped for Antigravity and Gemini CLI. Still docs-only evidence.
 - Nothing was run against real Antigravity or Codex installs, only their documented formats.
 - Human gate (`pre-merge`): review, then merge, version bump (`1.1.0` suggested) and publish.
