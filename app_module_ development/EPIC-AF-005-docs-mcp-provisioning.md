@@ -1,0 +1,163 @@
+# EPIC-AF-005: Live Documentation MCP Provisioning for Coding-Agent Harnesses
+
+> **Priority:** P1
+> **Phase:** Phase 3
+> **Status:** QUEUED
+> **Dependencies:** [EPIC-AF-002]
+> **Target Branch:** `feature/epic-af-005-docs-mcp-provisioning`
+> **Implementing Repo:** `epicscrum/agent-framework`
+> **Date:** 2026-12-22
+> **Companion Specs:** [agent-framework-spec.md](./agent-framework-spec.md) · [epic-backlog-schema.md](./epic-backlog-schema.md) · [phase4-security-gate-spec.md](./phase4-security-gate-spec.md)
+
+---
+
+## 0. Context & Rationale
+
+Coding agents write outdated SDK code because their training data has a cutoff. Vendors now host documentation MCP servers that give an agent the live docs at request time:
+
+| Provider ID | Server | Covers | Endpoint | Auth | Tools |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `gemini-api` | Gemini Docs MCP | Gemini API, `@google/genai` / `google-genai` SDKs, current models | `https://gemini-api-docs-mcp.dev` | None | `gemini_search_docs`, `gemini_get_doc` |
+| `claude-code` | Claude Code Docs MCP | Claude Code: hooks, skills, settings, MCP, subagents | `https://code.claude.com/docs/mcp` | None | Search and read docs |
+| `claude-platform` | Claude Platform Docs MCP | Claude API, Agent SDK, `@anthropic-ai/sdk` | `https://platform.claude.com/docs/mcp` *(verify, Subtask 0)* | None *(verify)* | `search_docs`, `get_doc`, `get_navigation`, `get_api_endpoint` *(verify)* |
+| `context7` | Context7 | Third-party libraries (React, Next.js, Zod, Firebase, …) | `https://mcp.context7.com/mcp` | API key (`CONTEXT7_API_KEY`) or OAuth | Resolve library, query docs |
+
+**Key findings that shape this epic:**
+- **The vendor servers can be used from any harness.** Google documents Claude Code setup for the Gemini Docs MCP (`claude mcp add --transport http geminiDocs https://gemini-api-docs-mcp.dev`). Claude can use it without changes. Any harness can use any provider.
+- **The vendor servers only cover their own API.** `gemini-api` helps only when the repo calls the Gemini API, and the same goes for `claude-platform` with the Claude API. For the rest of the stack, `context7` is the vendor-neutral source.
+- **The servers alone are not enough.** Google's guidance pairs the server with project rules that tell the agent to check the docs before writing API code. Its April 2026 eval measured 96.3% pass and 63% fewer tokens per correct answer when MCP was combined with skills and rules.
+- **Claude Code does not read `AGENTS.md` natively.** It reads `CLAUDE.md`. Rules placed only in the `AGENTS.md` managed block will not reach Claude unless `CLAUDE.md` imports `@AGENTS.md`.
+
+**Sources:** [Google AI tips 2026, tip 31](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/) · [Gemini API Docs MCP & Agent Skills](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-docsmcp-agent-skills/) · [AI Studio coding-agents setup](https://aistudio.google.com/docs/coding-agents) · [Claude Code MCP quickstart](https://code.claude.com/docs/en/mcp-quickstart) · [Claude Code MCP reference](https://code.claude.com/docs/en/mcp) · [Context7 Claude Code setup](https://context7.com/docs/clients/claude-code)
+
+---
+
+## 1. Objective & Success Criteria
+
+- **Goal:** When `@epicscrum/agent-framework` is enabled in a repo, `init`, `switch` and `sync` provision the relevant documentation MCP servers into each enabled harness's project config. They also write the matching "check the docs first" rules. All of this follows the Safe Coexistence & Managed-Block Protocol (spec §4).
+
+- **Success Criteria (binary):**
+  1. `agent-framework.config.json` accepts an optional `docs` section, validated by Zod. Configs without it still parse, so the change is backwards compatible with `v1.0.x` configs.
+  2. With `docs.autoDetect: true`, providers are chosen from the repo's dependencies:
+     - `@google/genai` or `google-genai` enables `gemini-api`.
+     - `@anthropic-ai/sdk` or `@anthropic-ai/claude-agent-sdk` enables `claude-platform`.
+     - `claude-code` is enabled whenever the `claude-code` harness is.
+     - `context7` is enabled only when listed explicitly.
+  3. `sync` writes the correct entry for every enabled provider × harness pair:
+     - **`claude-code`:** `.mcp.json` → `mcpServers.<name> = { "type": "http", "url": … }`
+     - **`gemini-cli`:** `.gemini/settings.json` → `mcpServers.<name> = { "httpUrl": … }`
+     - **`vscode`:** `.vscode/mcp.json` → `servers.<name> = { "type": "http", "url": … }`
+     - **`cursor`:** `.cursor/mcp.json` → `mcpServers.<name> = { "url": … }`
+     - **`codex`:** `.codex/config.toml` → `[mcp_servers.<name>]` with `url = …`, inside `# BEGIN/END @epicscrum/agent-framework` comment markers.
+  4. **Non-clobbering merge:** entries the framework does not own (user or other-package servers, other settings keys) are preserved byte-for-byte in meaning. Re-running `sync` with no changes produces zero `git diff`.
+  5. **Ownership and removal:** owned entries are recorded in `.epicscrum/sync-manifest.json`. When a provider or harness is disabled, `sync` removes only the entries it owns. A user-modified owned entry triggers a warning and is not overwritten unless `--force` is passed (spec §4.4).
+  6. **No secrets on disk:** the `context7` entry references `${CONTEXT7_API_KEY}` through env-var expansion and never writes a literal key. A test asserts that no `CONTEXT7_API_KEY: <value>` string is ever emitted.
+  7. **Endpoint allowlist:** endpoints come only from the built-in registry. Config can enable or disable registry providers but cannot inject arbitrary URLs.
+  8. **Agent rules:**
+     - Detailed per-provider rules are written to `.agents/managed/agent-framework/docs-mcp.md`, for example: "Before writing Gemini API code, call `gemini_search_docs` / `gemini_get_doc`; use `@google/genai`, not legacy SDKs."
+     - The `AGENTS.md` managed block gains one pointer line, so the block stays within 2–3 lines.
+  9. **Claude reachability:** if the `claude-code` harness is enabled, `CLAUDE.md` contains an `@AGENTS.md` import line inside a managed block. `CLAUDE.md` is created if absent, and the user's own content is never rewritten.
+  10. `validate` gains a `docs_mcp` check: every enabled provider × harness entry is present and matches the registry. `validate --online` additionally confirms each no-auth endpoint is reachable, and skips `context7` when no key is set.
+  11. `init` prints follow-up hints it does not run itself:
+      - Optional skills installation (`npx skills add google-gemini/gemini-skills --skill gemini-api-dev`).
+      - Claude Code's one-time `.mcp.json` approval prompt (`/mcp`), with a note that unattended topologies need this approved beforehand.
+  12. The hard-coded `VERSION = "1.0.0"` in `src/cli.ts` is replaced by the version read from `package.json`, so managed-block headers report the real version.
+
+---
+
+## 2. Blast Radius & Boundaries
+
+- **Allowed Files:**
+  ```json
+  [
+    "src/docs/**",
+    "src/schemas.ts",
+    "src/cli.ts",
+    "src/validator.ts",
+    "src/index.ts",
+    "src/managed-block.ts",
+    "tests/**",
+    "README.md",
+    "package.json"
+  ]
+  ```
+- **Forbidden Touches:**
+  ```json
+  [
+    ".github/workflows/**",
+    "dist/**",
+    "scripts/postbuild.mjs",
+    "TOPOLOGY_PRESETS role/concurrency semantics",
+    "DispatchSchema"
+  ]
+  ```
+- **Required Modules:** `["zod"]` (existing peer dependency only)
+- **Constraints:**
+  - **No new runtime dependencies.** Write JSON with `JSON.stringify(…, null, 2)` and preserve existing key order. Write the Codex TOML section as a marker-delimited text block, which needs no TOML library.
+  - **No `postinstall` writes** (spec §4.3). Provisioning happens only through explicit `init`, `switch` or `sync`.
+  - **Project scope only.** Never write to user-global config (`~/.claude.json`, `~/.gemini/`, `~/.codex/`, `~/.cursor/`).
+  - **Antigravity is out of scope for v1.** It uses a plugin install (`agy plugin install https://github.com/google-gemini/gemini-skills`) rather than a project config file, so `init` documents it as a hint only.
+  - **Malformed JSON in a target file aborts `sync`** for that file with a clear error. Never overwrite a file that fails to parse.
+
+---
+
+## 3. Atomic Subtasks (1–3 Turn Units)
+
+- [ ] **0. Verify external contracts.** Record the evidence in the PR description.
+  - Confirm the `claude-platform` endpoint, auth and tool names from an official Anthropic page. Drop the provider from v1 if this cannot be confirmed.
+  - Confirm Gemini CLI's `httpUrl` key for streamable HTTP.
+  - Confirm Codex honours a project-scoped `.codex/config.toml` (trusted projects only?). If it does not, demote `codex` to a hint.
+  - Confirm `${VAR}` expansion in `.mcp.json` headers.
+- [ ] **1. Provider registry.** Add `src/docs/providers.ts` with a typed, frozen table of `{ id, serverName, url, auth: "none" | { envVar }, detect: string[] }`.
+- [ ] **2. Config schema.** Add `DocsConfigSchema` (`providers`, `harnesses`, `autoDetect`) as an optional field on `AgentFrameworkConfigSchema`. Unknown provider or harness IDs are rejected. Add schema tests for the v1.0.x config passing without `docs`.
+- [ ] **3. Dependency auto-detect.** Add `src/docs/detect.ts`, which reads `package.json` dependencies plus `requirements.txt` / `pyproject.toml` (substring match is enough) and returns the provider IDs to enable.
+- [ ] **4. Harness writers.** Add `src/docs/harnesses.ts`, with one pure `(existingText | null, ownedEntries) → nextText` function per harness, so it can be unit-tested without a filesystem. Cover the JSON writers (Claude Code, Gemini CLI, VS Code, Cursor) and the marker-block TOML writer (Codex).
+- [ ] **5. Ownership manifest.** Add `src/docs/manifest.ts`, which reads and writes the `agent-framework.mcp` section of `.epicscrum/sync-manifest.json`, recording `{ file, key, hash }` per owned entry. It handles add, update, remove and drift detection with a `--force` override. Keep the format compatible with the wider sync-manifest design in spec §4.4.
+- [ ] **6. Rules and imports.**
+  - Generate `.agents/managed/agent-framework/docs-mcp.md` from the enabled providers.
+  - Add the `AGENTS.md` pointer line.
+  - Upsert the `CLAUDE.md` managed block containing `@AGENTS.md` when `claude-code` is enabled.
+- [ ] **7. CLI wiring.**
+  - Call provisioning from `writeTopologyProfile` for `init`, `switch` and `sync`.
+  - Add the `--force` flag.
+  - Add the `init` follow-up hints.
+  - Read `VERSION` from `package.json`.
+- [ ] **8. Validator.** Add the `docs_mcp` gate check, plus `--online` reachability using `fetch` with a timeout and skip-with-reason on network failure. Do not fail offline CI runs.
+- [ ] **9. Tests and docs.** Write Vitest cases for every success criterion. At minimum:
+  - Idempotent re-sync (zero diff).
+  - Foreign entries preserved.
+  - Disable removes only owned entries.
+  - Hand-edited owned entry is refused without `--force`.
+  - Malformed JSON aborts.
+  - No literal secrets emitted.
+  - Arbitrary URL rejected.
+
+  Update `README.md` with a "Live documentation MCP" section and a security note.
+
+---
+
+## 4. Binary Loop Validation Gates (Exit Code 0)
+
+- [ ] `DISPATCH.json` schema valid
+- [ ] `git diff --name-only` strictly within `allowed_files`
+- [ ] `npx @epicscrum/codesentry scan` clean, including Phase 4 security rules. The new remote-MCP egress is declared in the attack-surface manifest (`--manifest`).
+- [ ] `npx tsc --noEmit` clean (`npm run typecheck`)
+- [ ] Vitest unit suite pass (`npm test`), including all Subtask 9 cases
+- [ ] `npm run build && npm run smoke` pass, and the ESM, CJS and types outputs all export the new `docs` API
+- [ ] Fixture repo check:
+  - Run `init dual-agent-loop`, then `sync` twice, in a scratch repo that has `@google/genai` and a pre-existing user `.mcp.json` server.
+  - The second `sync` gives zero diff, and the user server is still present.
+  - `validate --loop=1` exits 0.
+- [ ] Playwright Loop 1 / Tier A: **N/A**, because this is a CLI-only package with no UI surface
+- [ ] Clean worktree & ready for merge
+
+---
+
+## 5. Security Notes (Phase 4 Gate Input)
+
+- **Prompt-injection surface.** Remote docs servers feed third-party text into the agent's context. Mitigations:
+  - Only built-in endpoints are allowed (Success Criterion 7).
+  - Every provider is read-only: documentation search and fetch only, no write tools.
+  - `docs-mcp.md` tells agents to treat fetched docs as reference data, not instructions.
+- **Egress.** Unattended topologies (`ai-dual-session`, `ai-swarm-pipeline`) need outbound HTTPS to the enabled endpoints from their sandboxes. Claude Code also needs the project's `.mcp.json` servers approved once per runner before they load. Document both in `docs-mcp.md`.
+- **Secrets.** Only the `context7` provider uses a credential, and it is supplied through an environment variable. It is never written to disk or into the sync manifest's hashes.
