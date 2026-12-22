@@ -143,7 +143,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 - [ ] `DISPATCH.json` schema valid
 - [x] `git diff --name-only` strictly within `allowed_files` (verified against `main`: 24 files, all under the allowed globs)
-- [x] `npx @epicscrum/codesentry scan`: 0 errors, 2 warnings that already exist on `main` (`orphan_check` on the bin entry `src/cli.ts`, `missing_role_suffix` on `src/schemas.ts`). Phase 4 security rules: see Delivery Notes. The new remote-MCP egress is declared in the attack-surface manifest (`--manifest`).
+- [x] `npx @epicscrum/codesentry scan`: 0 errors, 2 warnings that already exist on `main` (`orphan_check` on the bin entry `src/cli.ts`, `missing_role_suffix` on `src/schemas.ts`). Phase 4 security rules: see Delivery Notes. The attack-surface manifest (`--manifest`) was generated and has no outbound-request category, so the new remote-MCP egress cannot be declared there (see Delivery Notes).
 - [x] `npx tsc --noEmit` clean (`npm run typecheck`)
 - [x] Vitest unit suite pass (`npm test`), including all Subtask 9 cases (122 tests, 7 files)
 - [x] `npm run build && npm run smoke` pass, and the ESM, CJS and types outputs all export the new `docs` API (`npm pack --dry-run` also clean)
@@ -215,7 +215,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 - 20 tests added in total (142).
 
 **Open items**
-- The remote-MCP egress is **not** declared in a CodeSentry attack-surface manifest (`--manifest`). The scan above did not run Phase 4 rules against it, so this gate item is only partly covered. Follow up before release.
+- **Remote-MCP egress and the attack-surface manifest.** `codesentry scan --manifest` (generated 2026-12-22) records only inbound entry points (API routes, server actions, webhooks, crons, rules matches, signed URLs) plus crypto and secrets use. For this package it lists 0 entry points and one crypto file (`src/docs/fingerprint.ts`, sha256 only). It has no section for outbound requests, so there is nothing to declare and the egress is not in the manifest. The egress is covered by the allowlist instead: provider IDs only, fixed endpoints, no URLs from config, credential-free `GET` in `validate --online`, and `CONTEXT7_API_KEY` read from the environment. If Phase 4 wants outbound endpoints in the manifest, that is a new category for `EPIC-CS-006`, not something this repo can add.
 - Antigravity CLI: a Gemini review against the docs (not a real install) confirmed there is no `type` key, no header env expansion, and that `agy` does not read `.gemini/settings.json` at runtime. Context7 stays skipped for Antigravity and Gemini CLI. Still docs-only evidence.
 - Nothing was run against real Antigravity or Codex installs, only their documented formats.
 - Human gate (`pre-merge`): review, then merge, version bump (`1.1.0` suggested) and publish.
