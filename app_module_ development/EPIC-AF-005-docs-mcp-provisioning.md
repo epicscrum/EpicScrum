@@ -18,8 +18,8 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 | Provider ID | Server | Covers | Endpoint | Auth | Tools |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `gemini-api` | Gemini Docs MCP | Gemini API, `@google/genai` / `google-genai` SDKs, current models | `https://gemini-api-docs-mcp.dev` | None | `gemini_search_docs`, `gemini_get_doc` |
-| `claude-code` | Claude Code Docs MCP | Claude Code: hooks, skills, settings, MCP, subagents | `https://code.claude.com/docs/mcp` | None | Search and read docs |
-| `claude-platform` | Claude Platform Docs MCP | Claude API, Agent SDK, `@anthropic-ai/sdk` | `https://platform.claude.com/docs/mcp` *(verify, Subtask 0)* | None *(verify)* | `search_docs`, `get_doc`, `get_navigation`, `get_api_endpoint` *(verify)* |
+| `claude-code` | Claude Code Docs MCP | Claude Code and the Agent SDK: hooks, skills, settings, MCP, subagents | `https://code.claude.com/docs/mcp` | None | Not documented (see §5) |
+| `claude-platform` | Claude Platform Docs MCP | Claude API, Anthropic SDKs, Managed Agents (**not** Claude Code or the Agent SDK) | `https://platform.claude.com/docs/mcp` (Streamable HTTP) | None stated | `search_docs`, `get_navigation`, `get_doc`, `get_api_endpoint` |
 | `context7` | Context7 | Third-party libraries (React, Next.js, Zod, Firebase, …) | `https://mcp.context7.com/mcp` | API key (`CONTEXT7_API_KEY`) or OAuth | Resolve library, query docs |
 
 **Key findings that shape this epic:**
@@ -40,18 +40,24 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
   1. `agent-framework.config.json` accepts an optional `docs` section, validated by Zod. Configs without it still parse, so the change is backwards compatible with `v1.0.x` configs.
   2. With `docs.autoDetect: true`, providers are chosen from the repo's dependencies:
      - `@google/genai` or `google-genai` enables `gemini-api`.
-     - `@anthropic-ai/sdk` or `@anthropic-ai/claude-agent-sdk` enables `claude-platform`.
-     - `claude-code` is enabled whenever the `claude-code` harness is.
+     - `@anthropic-ai/sdk` or the Python `anthropic` package enables `claude-platform`.
+     - `@anthropic-ai/claude-agent-sdk` or `claude-agent-sdk` enables `claude-code` (the Agent SDK docs live on `code.claude.com`).
+     - `claude-code` is also enabled whenever the `claude-code` harness is.
      - `context7` is enabled only when listed explicitly.
   3. `sync` writes the correct entry for every enabled provider × harness pair:
      - **`claude-code`:** `.mcp.json` → `mcpServers.<name> = { "type": "http", "url": … }`
+     - **`vscode`** (Copilot): the same root `.mcp.json` and the same entry, because that is VS Code's native format. It is written once, even when both harnesses are enabled. The legacy `.vscode/mcp.json` is deprecated (removal February 2027) and is not written.
      - **`gemini-cli`:** `.gemini/settings.json` → `mcpServers.<name> = { "httpUrl": … }`
-     - **`vscode`:** `.vscode/mcp.json` → `servers.<name> = { "type": "http", "url": … }`
-     - **`cursor`:** `.cursor/mcp.json` → `mcpServers.<name> = { "url": … }`
-     - **`codex`:** `.codex/config.toml` → `[mcp_servers.<name>]` with `url = …`, inside `# BEGIN/END @epicscrum/agent-framework` comment markers.
+     - **`codex`:** `.codex/config.toml` → `[mcp_servers.<name>]` with `url = …`, inside `# BEGIN/END @epicscrum/agent-framework` comment markers. Codex loads this only for trusted projects, so `init` prints a hint.
+     - **`cursor`:** `.cursor/mcp.json` → `mcpServers.<name> = { "url": … }`. **Unverified, gated on Subtask 0 (see §5).** Ships only if confirmed from Cursor's own docs.
   4. **Non-clobbering merge:** entries the framework does not own (user or other-package servers, other settings keys) are preserved byte-for-byte in meaning. Re-running `sync` with no changes produces zero `git diff`.
   5. **Ownership and removal:** owned entries are recorded in `.epicscrum/sync-manifest.json`. When a provider or harness is disabled, `sync` removes only the entries it owns. A user-modified owned entry triggers a warning and is not overwritten unless `--force` is passed (spec §4.4).
-  6. **No secrets on disk:** the `context7` entry references `${CONTEXT7_API_KEY}` through env-var expansion and never writes a literal key. A test asserts that no `CONTEXT7_API_KEY: <value>` string is ever emitted.
+  6. **No secrets on disk:** the `context7` entry never contains a literal key. Each harness uses its own env-var mechanism:
+     - **Claude Code / VS Code (`.mcp.json`):** `"headers": { "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}" }`, which is confirmed to expand in `url` and `headers`.
+     - **Codex:** `env_http_headers = { CONTEXT7_API_KEY = "CONTEXT7_API_KEY" }` (header name → env var name).
+     - **Gemini CLI:** header expansion is not documented, so `context7` is skipped for this harness until it is confirmed.
+
+     A test asserts that no literal key value is ever emitted.
   7. **Endpoint allowlist:** endpoints come only from the built-in registry. Config can enable or disable registry providers but cannot inject arbitrary URLs.
   8. **Agent rules:**
      - Detailed per-provider rules are written to `.agents/managed/agent-framework/docs-mcp.md`, for example: "Before writing Gemini API code, call `gemini_search_docs` / `gemini_get_doc`; use `@google/genai`, not legacy SDKs."
@@ -103,11 +109,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 3. Atomic Subtasks (1–3 Turn Units)
 
-- [ ] **0. Verify external contracts.** Record the evidence in the PR description.
-  - Confirm the `claude-platform` endpoint, auth and tool names from an official Anthropic page. Drop the provider from v1 if this cannot be confirmed.
-  - Confirm Gemini CLI's `httpUrl` key for streamable HTTP.
-  - Confirm Codex honours a project-scoped `.codex/config.toml` (trusted projects only?). If it does not, demote `codex` to a hint.
-  - Confirm `${VAR}` expansion in `.mcp.json` headers.
+- [x] **0. Verify external contracts (2026-12-22).** Results are in §5. Open items carried into the build: Cursor's schema and Claude Code Docs tool names.
 - [ ] **1. Provider registry.** Add `src/docs/providers.ts` with a typed, frozen table of `{ id, serverName, url, auth: "none" | { envVar }, detect: string[] }`.
 - [ ] **2. Config schema.** Add `DocsConfigSchema` (`providers`, `harnesses`, `autoDetect`) as an optional field on `AgentFrameworkConfigSchema`. Unknown provider or harness IDs are rejected. Add schema tests for the v1.0.x config passing without `docs`.
 - [ ] **3. Dependency auto-detect.** Add `src/docs/detect.ts`, which reads `package.json` dependencies plus `requirements.txt` / `pyproject.toml` (substring match is enough) and returns the provider IDs to enable.
@@ -153,7 +155,28 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ---
 
-## 5. Security Notes (Phase 4 Gate Input)
+## 5. Subtask 0 Findings (2026-12-22)
+
+| Item | Result | Source |
+| :--- | :--- | :--- |
+| Claude Platform Docs MCP | **Confirmed.** `https://platform.claude.com/docs/mcp`, Streamable HTTP, tools `search_docs`, `get_navigation`, `get_doc`, `get_api_endpoint`. Covers the Claude API, Anthropic SDKs and Managed Agents, **not** Claude Code or the Agent SDK. Auth is not stated anywhere, so the registry treats it as none and `validate --online` confirms. | `platform.claude.com/docs/llms.txt`, `/docs/mcp`, `/docs/mcp/server-card` |
+| Claude Code Docs MCP | Endpoint, no-auth and HTTP transport confirmed. **Tool names are undocumented** (a GET returns 405). Rules text must not name its tools. | `code.claude.com/docs/en/mcp-quickstart` |
+| `.mcp.json` env expansion | **Confirmed.** `${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`, `url` and `headers`. Unset with no default leaves the text unexpanded and warns. | `code.claude.com/docs/en/mcp` |
+| Gemini CLI | **`httpUrl` confirmed** for streamable HTTP (`url` is SSE). `headers` is supported. Env expansion is documented only for the `env` block, not `headers`. **The docs site banner says Gemini CLI was replaced by Antigravity CLI on 2026-06-18.** Re-check which config surface is current before shipping this writer. | `github.com/google-gemini/gemini-cli` docs, `geminicli.com/docs/tools/mcp-server/` |
+| Codex | **Confirmed.** Project `.codex/config.toml` is supported but loaded only for trusted projects. HTTP servers use `[mcp_servers.<name>]` with `url`; secrets go through `bearer_token_env_var` or `env_http_headers`. No `${...}` interpolation in TOML. | `learn.chatgpt.com/docs/extend/mcp`, `/docs/config-file/config-basic` (moved from `developers.openai.com`) |
+| VS Code | **Changed.** `.vscode/mcp.json` is the deprecated format (removal February 2027). Native Copilot config is root `.mcp.json` with `mcpServers`, the same file Claude Code uses. `${VAR}` / `${VAR:-default}` work in HTTP headers there. | `code.visualstudio.com/docs/agents/reference/mcp-configuration` |
+| Cursor | **Unconfirmed.** `cursor.com/docs/context/mcp` redirects to an unrelated host and `docs.cursor.com` redirects to the docs index. Cursor's own docs were not reached. | n/a |
+
+**Consequences applied above:**
+- VS Code and Claude Code share one `.mcp.json` write, so there is one fewer writer.
+- Provider detection now routes the Agent SDK to `claude-code`, not `claude-platform`.
+- Cursor ships only after its schema is confirmed. A fresh look at Cursor's docs is the first step of Subtask 4.
+- The Gemini CLI writer waits on a currency check, because of the Antigravity replacement notice.
+- The `context7` secret mechanism is per harness, as in Success Criterion 6.
+
+---
+
+## 6. Security Notes (Phase 4 Gate Input)
 
 - **Prompt-injection surface.** Remote docs servers feed third-party text into the agent's context. Mitigations:
   - Only built-in endpoints are allowed (Success Criterion 7).
