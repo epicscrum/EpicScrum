@@ -193,7 +193,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 7. Delivery Notes (2026-12-22)
 
-**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, not pushed or merged. Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes).
+**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, pushed with PR open at https://github.com/epicscrum/agent-framework/pull/1 (not merged). Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes), `3e935e8` (omit the Antigravity allow sentence when there is nothing to allow).
 
 **Departures from the plan**
 - **Writers split across files.** Subtask 4's `harnesses.ts` became `harnesses.ts` (targets, entry builders, dispatcher) plus `merge.ts`, `json-writer.ts` and `toml-writer.ts`.
@@ -212,7 +212,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 - Python detection reads requirement names only, so comments, descriptions and extras no longer enable providers.
 - Managed blocks keep CRLF endings. A Codex table header with a trailing comment counts as a user edit.
 - Antigravity asks before running MCP tools by default. The rules file and `init`/`sync` hints now say to allow `mcp(<server>/*)` for unattended runs.
-- 17 tests added (139 total).
+- 20 tests added in total (142).
 
 **Open items**
 - The remote-MCP egress is **not** declared in a CodeSentry attack-surface manifest (`--manifest`). The scan above did not run Phase 4 rules against it, so this gate item is only partly covered. Follow up before release.
