@@ -193,7 +193,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 7. Delivery Notes (2026-12-22)
 
-**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, pushed with PR open at https://github.com/epicscrum/agent-framework/pull/1 (not merged). Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes), `3e935e8` (omit the Antigravity allow sentence when there is nothing to allow).
+**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, pushed with PR open at https://github.com/epicscrum/agent-framework/pull/1 (not merged). Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes), `3e935e8` (omit the Antigravity allow sentence when there is nothing to allow), `8d300b1` (dependency changes below).
 
 **Departures from the plan**
 - **Writers split across files.** Subtask 4's `harnesses.ts` became `harnesses.ts` (targets, entry builders, dispatcher) plus `merge.ts`, `json-writer.ts` and `toml-writer.ts`.
@@ -213,6 +213,13 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 - Managed blocks keep CRLF endings. A Codex table header with a trailing comment counts as a user edit.
 - Antigravity asks before running MCP tools by default. The rules file and `init`/`sync` hints now say to allow `mcp(<server>/*)` for unattended runs.
 - 20 tests added in total (142).
+
+**Dependency audit (commit `8d300b1`)**
+- `npm audit` reported 4 findings, all dev dependencies. `npm audit --omit=dev` reports 0, so nothing shipped is affected.
+- `vitest` bumped to `^4.1.12`, which clears the `tinypool` (critical), `@vitest/mocker` (moderate) and `vitest` advisories. `vitest@5` was rejected because it needs Node 22.12+. The `vite` it installs needs Node 20.19+, so contributors need Node 20.19 or newer. Consumers still only need Node 20.
+- `zod` advisory GHSA-mrhx-c7xc-m3w5 (high) is **accepted, not fixed**. No patched 3.x release exists, and zod 4 builds emit type declarations that fail for consumers on zod 3 (`TS2344`, `TS2694`). The advisory's cited code path is zod 4's `$ZodArray`. It is not confirmed that zod 3 is unaffected, and zod 3 also merges array issues uncapped. The input is the repo owner's own config. The residual case is running `validate` or `sync` on an untrusted fork PR's config, which can only exhaust memory on a throwaway runner. Documented in the package README.
+- `peerDependencies.zod` narrowed from `>=3.23` to `>=3.23 <4`, because the published types do not type-check with zod 4. Zod 4 projects that only use the runtime will now get an npm peer conflict on install, so call it out in the 1.1.0 release notes. Moving to zod 4 is planned for a `2.0.0`.
+- A second opinion from Gemini was used. Its claim that the CVE was rejected could not be verified (GitHub shows it not withdrawn), so it was not relied on.
 
 **Open items**
 - **Remote-MCP egress and the attack-surface manifest.** `codesentry scan --manifest` (generated 2026-12-22) records only inbound entry points (API routes, server actions, webhooks, crons, rules matches, signed URLs) plus crypto and secrets use. For this package it lists 0 entry points and one crypto file (`src/docs/fingerprint.ts`, sha256 only). It has no section for outbound requests, so there is nothing to declare and the egress is not in the manifest. The egress is covered by the allowlist instead: provider IDs only, fixed endpoints, no URLs from config, credential-free `GET` in `validate --online`, and `CONTEXT7_API_KEY` read from the environment. If Phase 4 wants outbound endpoints in the manifest, that is a new category for `EPIC-CS-006`, not something this repo can add.
