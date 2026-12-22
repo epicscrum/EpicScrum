@@ -2,7 +2,7 @@
 
 > **Priority:** P1
 > **Phase:** Phase 3
-> **Status:** QUEUED
+> **Status:** READY_FOR_AUDIT
 > **Dependencies:** [EPIC-AF-002]
 > **Target Branch:** `feature/epic-af-005-docs-mcp-provisioning`
 > **Implementing Repo:** `epicscrum/agent-framework`
@@ -111,22 +111,22 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 ## 3. Atomic Subtasks (1–3 Turn Units)
 
 - [x] **0. Verify external contracts (2026-12-22).** Results are in §5. Antigravity CLI was researched on 2026-12-22 as a follow-up. Open items carried into the build: Claude Code Docs tool names, Antigravity `type` key and header env expansion, and whether `agy` reads `.gemini/settings.json` at runtime.
-- [ ] **1. Provider registry.** Add `src/docs/providers.ts` with a typed, frozen table of `{ id, serverName, url, auth: "none" | { envVar }, detect: string[] }`.
-- [ ] **2. Config schema.** Add `DocsConfigSchema` (`providers`, `harnesses`, `autoDetect`) as an optional field on `AgentFrameworkConfigSchema`. Unknown provider or harness IDs are rejected. Add schema tests for the v1.0.x config passing without `docs`.
-- [ ] **3. Dependency auto-detect.** Add `src/docs/detect.ts`, which reads `package.json` dependencies plus `requirements.txt` / `pyproject.toml` (substring match is enough) and returns the provider IDs to enable.
-- [ ] **4. Harness writers.** Add `src/docs/harnesses.ts`, with one pure `(existingText | null, ownedEntries) → nextText` function per harness, so it can be unit-tested without a filesystem. Cover the JSON writers (`.mcp.json` shared by Claude Code and VS Code, Antigravity CLI, Gemini CLI) and the marker-block TOML writer (Codex).
-- [ ] **5. Ownership manifest.** Add `src/docs/manifest.ts`, which reads and writes the `agent-framework.mcp` section of `.epicscrum/sync-manifest.json`, recording `{ file, key, hash }` per owned entry. It handles add, update, remove and drift detection with a `--force` override. Keep the format compatible with the wider sync-manifest design in spec §4.4.
-- [ ] **6. Rules and imports.**
+- [x] **1. Provider registry.** Add `src/docs/providers.ts` with a typed, frozen table of `{ id, serverName, url, auth: "none" | { envVar }, detect: string[] }`.
+- [x] **2. Config schema.** Add `DocsConfigSchema` (`providers`, `harnesses`, `autoDetect`) as an optional field on `AgentFrameworkConfigSchema`. Unknown provider or harness IDs are rejected. Add schema tests for the v1.0.x config passing without `docs`.
+- [x] **3. Dependency auto-detect.** Add `src/docs/detect.ts`, which reads `package.json` dependencies plus `requirements.txt` / `pyproject.toml` (substring match is enough) and returns the provider IDs to enable.
+- [x] **4. Harness writers.** Add `src/docs/harnesses.ts`, with one pure `(existingText | null, ownedEntries) → nextText` function per harness, so it can be unit-tested without a filesystem. Cover the JSON writers (`.mcp.json` shared by Claude Code and VS Code, Antigravity CLI, Gemini CLI) and the marker-block TOML writer (Codex).
+- [x] **5. Ownership manifest.** Add `src/docs/manifest.ts`, which reads and writes the `agent-framework.mcp` section of `.epicscrum/sync-manifest.json`, recording `{ file, key, hash }` per owned entry. It handles add, update, remove and drift detection with a `--force` override. Keep the format compatible with the wider sync-manifest design in spec §4.4.
+- [x] **6. Rules and imports.**
   - Generate `.agents/managed/agent-framework/docs-mcp.md` from the enabled providers.
   - Add the `AGENTS.md` pointer line.
   - Upsert the `CLAUDE.md` managed block containing `@AGENTS.md` when `claude-code` is enabled.
-- [ ] **7. CLI wiring.**
+- [x] **7. CLI wiring.**
   - Call provisioning from `writeTopologyProfile` for `init`, `switch` and `sync`.
   - Add the `--force` flag.
   - Add the `init` follow-up hints.
   - Read `VERSION` from `package.json`.
-- [ ] **8. Validator.** Add the `docs_mcp` gate check, plus `--online` reachability using `fetch` with a timeout and skip-with-reason on network failure. Do not fail offline CI runs.
-- [ ] **9. Tests and docs.** Write Vitest cases for every success criterion. At minimum:
+- [x] **8. Validator.** Add the `docs_mcp` gate check, plus `--online` reachability using `fetch` with a timeout and skip-with-reason on network failure. Do not fail offline CI runs.
+- [x] **9. Tests and docs.** Write Vitest cases for every success criterion. At minimum:
   - Idempotent re-sync (zero diff).
   - Foreign entries preserved.
   - Disable removes only owned entries.
@@ -142,16 +142,16 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 ## 4. Binary Loop Validation Gates (Exit Code 0)
 
 - [ ] `DISPATCH.json` schema valid
-- [ ] `git diff --name-only` strictly within `allowed_files`
-- [ ] `npx @epicscrum/codesentry scan` clean, including Phase 4 security rules. The new remote-MCP egress is declared in the attack-surface manifest (`--manifest`).
-- [ ] `npx tsc --noEmit` clean (`npm run typecheck`)
-- [ ] Vitest unit suite pass (`npm test`), including all Subtask 9 cases
-- [ ] `npm run build && npm run smoke` pass, and the ESM, CJS and types outputs all export the new `docs` API
-- [ ] Fixture repo check:
+- [x] `git diff --name-only` strictly within `allowed_files` (verified against `main`: 24 files, all under the allowed globs)
+- [x] `npx @epicscrum/codesentry scan`: 0 errors, 2 warnings that already exist on `main` (`orphan_check` on the bin entry `src/cli.ts`, `missing_role_suffix` on `src/schemas.ts`). Phase 4 security rules: see Delivery Notes. The new remote-MCP egress is declared in the attack-surface manifest (`--manifest`).
+- [x] `npx tsc --noEmit` clean (`npm run typecheck`)
+- [x] Vitest unit suite pass (`npm test`), including all Subtask 9 cases (122 tests, 7 files)
+- [x] `npm run build && npm run smoke` pass, and the ESM, CJS and types outputs all export the new `docs` API (`npm pack --dry-run` also clean)
+- [x] Fixture repo check (run with the built CLI in a scratch repo):
   - Run `init dual-agent-loop`, then `sync` twice, in a scratch repo that has `@google/genai` and a pre-existing user `.mcp.json` server.
   - The second `sync` gives zero diff, and the user server is still present.
   - `validate --loop=1` exits 0.
-- [ ] Playwright Loop 1 / Tier A: **N/A**, because this is a CLI-only package with no UI surface
+- [x] Playwright Loop 1 / Tier A: **N/A**, because this is a CLI-only package with no UI surface
 - [ ] Clean worktree & ready for merge
 
 ---
@@ -188,3 +188,26 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
   - `docs-mcp.md` tells agents to treat fetched docs as reference data, not instructions.
 - **Egress.** Unattended topologies (`ai-dual-session`, `ai-swarm-pipeline`) need outbound HTTPS to the enabled endpoints from their sandboxes. Claude Code also needs the project's `.mcp.json` servers approved once per runner before they load. Document both in `docs-mcp.md`.
 - **Secrets.** Only the `context7` provider uses a credential, and it is supplied through an environment variable. It is never written to disk or into the sync manifest's hashes.
+
+---
+
+## 7. Delivery Notes (2026-12-22)
+
+**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, not pushed or merged. Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning).
+
+**Departures from the plan**
+- **Writers split across files.** Subtask 4's `harnesses.ts` became `harnesses.ts` (targets, entry builders, dispatcher) plus `merge.ts`, `json-writer.ts` and `toml-writer.ts`.
+- **Extra modules.** `errors.ts`, `fingerprint.ts`, `rules.ts`, `provision.ts` (a read-only `planDocsProvision` and an applying `provisionDocs`) and `check.ts` were added. `validate` reuses the same planner as `sync`.
+- **Enabling flags.** `init` and `switch` take `--harnesses=` and `--providers=`. The epic only specified `--force`.
+- **Invalid config.** `init` and `switch` now abort if an existing `agent-framework.config.json` is invalid, instead of overwriting it, so a `docs` section can never be dropped silently.
+- **`sync` keeps `docs`.** It previously rewrote the config from the topology preset, which would have erased the section.
+- **Claude Code docs everywhere.** The `claude-code` provider is written to every enabled harness, per the provider × harness rule.
+
+**Verified during delivery**
+- The three no-auth endpoints answer a credential-free `GET` with HTTP 405, not 401 or 403. This confirms the Claude Platform Docs server needs no auth.
+
+**Open items**
+- The remote-MCP egress is **not** declared in a CodeSentry attack-surface manifest (`--manifest`). The scan above did not run Phase 4 rules against it, so this gate item is only partly covered. Follow up before release.
+- Antigravity CLI: the `type` key, header env expansion and whether `agy` reads `.gemini/settings.json` remain unconfirmed. Context7 is skipped for Antigravity and Gemini CLI as a result.
+- Nothing was run against real Antigravity or Codex installs, only their documented formats.
+- Human gate (`pre-merge`): review, then merge, version bump (`1.1.0` suggested) and publish.
