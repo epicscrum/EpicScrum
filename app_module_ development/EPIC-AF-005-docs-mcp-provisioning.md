@@ -152,7 +152,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
   - The second `sync` gives zero diff, and the user server is still present.
   - `validate --loop=1` exits 0.
 - [x] Playwright Loop 1 / Tier A: **N/A**, because this is a CLI-only package with no UI surface
-- [ ] Clean worktree & ready for merge
+- [x] Clean worktree & ready for merge (merged as `e7e3082`)
 
 ---
 
@@ -193,7 +193,7 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 
 ## 7. Delivery Notes (2026-12-22)
 
-**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, pushed with PR open at https://github.com/epicscrum/agent-framework/pull/1 (not merged). Commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes), `3e935e8` (omit the Antigravity allow sentence when there is nothing to allow), `8d300b1` (dependency changes below).
+**Branch:** `feature/epic-af-005-docs-mcp-provisioning` in `epicscrum/agent-framework`, merged by squash into `main` as `e7e3082` via https://github.com/epicscrum/agent-framework/pull/1 (CI `verify` passed). The branch commits below were replaced by that single commit on `main`. Branch commits: `372c29b` (subtasks 1–3), `36cdd62` (4–5), `e9ff32f` (6–7), `7d8cad3` (8–9), `ceb2cc3` (split to clear a CodeSentry file-size warning), `afee00c` (second-opinion review fixes), `3e935e8` (omit the Antigravity allow sentence when there is nothing to allow), `8d300b1` (dependency changes below).
 
 **Departures from the plan**
 - **Writers split across files.** Subtask 4's `harnesses.ts` became `harnesses.ts` (targets, entry builders, dispatcher) plus `merge.ts`, `json-writer.ts` and `toml-writer.ts`.
@@ -225,4 +225,4 @@ Coding agents write outdated SDK code because their training data has a cutoff. 
 - **Remote-MCP egress and the attack-surface manifest.** `codesentry scan --manifest` (generated 2026-12-22) records only inbound entry points (API routes, server actions, webhooks, crons, rules matches, signed URLs) plus crypto and secrets use. For this package it lists 0 entry points and one crypto file (`src/docs/fingerprint.ts`, sha256 only). It has no section for outbound requests, so there is nothing to declare and the egress is not in the manifest. The egress is covered by the allowlist instead: provider IDs only, fixed endpoints, no URLs from config, credential-free `GET` in `validate --online`, and `CONTEXT7_API_KEY` read from the environment. If Phase 4 wants outbound endpoints in the manifest, that is a new category for `EPIC-CS-006`, not something this repo can add.
 - Antigravity CLI: a Gemini review against the docs (not a real install) confirmed there is no `type` key, no header env expansion, and that `agy` does not read `.gemini/settings.json` at runtime. Context7 stays skipped for Antigravity and Gemini CLI. Still docs-only evidence.
 - Nothing was run against real Antigravity or Codex installs, only their documented formats.
-- Human gate (`pre-merge`): review, then merge, version bump (`1.1.0` suggested) and publish.
+- Human gate (`pre-merge`): review and merge are done. **Remaining:** version bump (`1.1.0` suggested, with the zod peer-range note in the release notes) and publish.
