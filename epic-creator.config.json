@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "mode": "hub",
+  "root": ".agents/docs",
+  "defects_file": ".agents/backlog-defects.md",
+  "lessons_dir": ".agents/lessons",
+  "docs_gate": "warn",
+  "lessons_gate": "warn",
+  "docs_audit": {
+    "code_globs": [
+      "src/**",
+      "cli*",
+      "package.json"
+    ],
+    "exclude_globs": [
+      "tests/**",
+      "**/package-lock.json",
+      ".agents/**"
+    ],
+    "doc_globs": [
+      "README.md",
+      "CHANGELOG.md",
+      "docs/**",
+      ".agents/docs/**"
+    ]
+  }
+}

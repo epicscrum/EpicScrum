@@ -21,7 +21,8 @@ Shipping the entire ecosystem vision in `2.0.0` would bloat the 1-line fix path 
 | Release | Epic(s) | Scope |
 | :--- | :--- | :--- |
 | **`v2.0.0` Core** *(Build First)* | [`EPIC-AF-006`](./EPIC-AF-006-v2-core-claims-handoff-and-gates.md) | Tamper-checked A2A-inspired claims/handoffs, RCE-free named `checks` config, fixed glob & git blast-radius diffing, shared `<git-common-dir>` live claims, 1-step `claim --quick`, `validate --json` & `--ci`, `zod/v4` dual-compatible schemas (`>=3.25.28 <5`), CJS smoke, `publish.yml` release guards, and 12-scenario temp-git-repo fixture tests. |
-| **`v2.1.0`** | `EPIC-AF-007` | Frontmatter Markdown backlog parser, auto-generated `00-EPIC-index.md` (`backlog index --write`), `backlog migrate-index`, GitHub Projects v2 `push\|pull`, and `backlog upstream`. |
+| **`v2.0.1`** *(Prerequisite Patch)* | `EPIC-AF-006b` | Additive subpath exports `./tasks`, `./claims`, `./validate` (non-breaking peer contract for `@epicscrum/epic-creator`). |
+| **`v2.1.0`** *(Superseded)* | ~~`EPIC-AF-007`~~ → **`EPIC-EC-001`** | Moved to standalone opt-in package **`@epicscrum/epic-creator`** (`epicscrum/epic-creator`) requiring peer `@epicscrum/agent-framework >=2.0.1 <3`. See [`EPIC-AF-007-epic-sprint-and-backlog-management.md`](./EPIC-AF-007-epic-sprint-and-backlog-management.md). |
 | **`v2.2.0`** | `EPIC-E2E-002` & `EPIC-AF-008` | Deterministic `data-visual-id` Playwright capture + `NODE_ENV === "development"` `/__epicscrum_dev_id` handshake in `@epicscrum/e2e-harness` + opt-in `VisualJudge` plugin (seeded fixtures only); Mode 5 Swarm runner & native harness quota telemetry. |
 
 ---
