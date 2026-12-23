@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "geminiDocs": {
+      "type": "http",
+      "url": "https://gemini-api-docs-mcp.dev"
+    },
+    "claude-code-docs": {
+      "type": "http",
+      "url": "https://code.claude.com/docs/mcp"
+    },
+    "claude-platform-docs": {
+      "type": "http",
+      "url": "https://platform.claude.com/docs/mcp"
+    }
+  }
+}

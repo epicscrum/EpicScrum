@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "agent-framework": {
+    "mcp": {
+      ".agents/mcp_config.json": {
+        "claude-platform-docs": "e63cbfc10fd4384cda140f0a0eb54c682f4380b8794fcae8c15a4f5d1aaebb11",
+        "geminiDocs": "b05acc90905989d98e108dcf67cf439afe5e757fe761604f42e576bba16c9887"
+      },
+      ".mcp.json": {
+        "claude-code-docs": "70df2a6653ad74fd89cc52a40a41f3add1631edb8a0f3ca7da91120e0dec5720",
+        "claude-platform-docs": "f0c5e526cc6bfdf69aed763ae55da973dd042b9621f237ec019ae5a278624fb8",
+        "geminiDocs": "c06b245b7d96df53c83a63ce51755546d9892e3e4b2ff578f38a4e9bc46b4c4e"
+      }
+    }
+  }
+}
