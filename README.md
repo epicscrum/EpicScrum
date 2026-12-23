@@ -48,9 +48,13 @@ Central governance, architecture blueprints, hub backlog, standardized `ecosyste
 ### 2. End-to-End Execution Sequence
 
 1. **Plan & Define User Journeys:** Write the end-to-end journey (happy path, empty/error states, responsive viewports) before opening code.
-2. **Draft Epics with User Stories:** Run `epic-creator backlog new epic <id> --title="..."` to scaffold strict YAML frontmatter + sections (*Objective & User Stories*, *Blast Radius*, *Atomic Subtasks*, *Closeout Loops*, *Binary Validation Gates*). Express per-task scope in fenced ```` ```json epic-creator:task ```` blocks.
-3. **Collect Epics into Sprints:** Run `epic-creator backlog new sprint <YYYY-MM-slug> --epics=...` with ready `QUEUED` Epics whose `depends_on` are `COMPLETED`.
-4. **Compile & Hand Off to `agent-framework`:**
+2. **Pre-Code Visual Mockup & PO Sign-Off Gate *(UI / new pages / layout changes)*:**
+   - Author a standalone HTML mockup (`.agents/docs/mockups/EPIC-<SCOPE>-XXX-mockup.html`) and/or a **Stitch board** covering every required state and viewport (e.g., 1st visit vs. repeat visit, empty/error states, desktop `1440×900` and mobile `390×844`).
+   - Annotate each required frame with `data-visual-id` (route, viewport, storage state, fixture seed, required elements) so **no state is silently skipped**.
+   - **PO signs off before `compile` / code dispatch.** *(Planned `EPIC-E2E-002` will automate 1:1 Playwright capture + calibrated `VisualJudge` verification against these frames.)*
+3. **Draft Epics with User Stories:** Run `epic-creator backlog new epic <id> --title="..."` to scaffold strict YAML frontmatter + sections (*Objective & User Stories*, *Blast Radius*, *Atomic Subtasks*, *Closeout Loops*, *Binary Validation Gates*). Express per-task scope in fenced ```` ```json epic-creator:task ```` blocks.
+4. **Collect Epics into Sprints:** Run `epic-creator backlog new sprint <YYYY-MM-slug> --epics=...` with ready `QUEUED` Epics whose `depends_on` are `COMPLETED`.
+5. **Compile & Hand Off to `agent-framework`:**
    - `epic-creator backlog compile <epic-id> --task=<taskId> [--target-dir <path>]` emits a schema-valid `TaskPacket` into the implementing repo (never shells out to the `agent-framework` CLI).
    - Commit the `TaskPacket` as the first commit on the task branch.
    - `agent-framework readiness <taskId> --accept | --ask="..."` (1-turn readiness check).
@@ -59,10 +63,10 @@ Central governance, architecture blueprints, hub backlog, standardized `ecosyste
    - Builder implements strictly inside `allowed_files` with inline unit tests.
    - `agent-framework handoff <taskId> --summary="..."`.
    - Reviewer runs `agent-framework validate --task=<taskId> --role=reviewer --json` → `agent-framework verdict <taskId> --decision=COMPLETED --report=<file>`.
-5. **Closeout Loops (Mandatory Before Completion):**
+6. **Closeout Loops (Mandatory Before Completion):**
    - **Lessons Learned (`.agents/lessons/`):** Capture reusable insights via `epic-creator backlog lesson add ...` (or provide explicit `lessons_none_reason` ≥ 20 chars). Promote ecosystem-wide lessons with `lesson promote <id> --target=<owner/repo> [--confirm-public]`.
    - **Documentation Updates (`docs-audit`):** Run `epic-creator backlog docs-audit <epic-id>` checking `README.md`, `CHANGELOG.md`, `docs/**`, and advisory Archify/diagram updates on new modules (or provide explicit `docs_waived_reason` ≥ 20 chars). Small `solo` fixes auto-waive under `warn`; `--ci` enforces `strict`.
-6. **Binary Completion Authority:**
+7. **Binary Completion Authority:**
    - `epic-creator backlog complete <epic-id> [--target-dir <path>] [--report-file <path>]` verifies **every** ID in `task_ids` via `verifyReportForVerdict` + commit ancestry (or the implementing repo's required `validate --ci` check run in hub CI mode).
    - Never marks an Epic `COMPLETED` from a bare `verdict.json`, a builder-produced report, or a manual GitHub Projects drag.
 
