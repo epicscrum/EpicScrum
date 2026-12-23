@@ -14,7 +14,7 @@
 | :--- | :--- | :--- | :--- |
 | `@epicscrum/address-input` | `1.0.1` | `epicscrum/address-input` (Public) | Published (OIDC) |
 | `@epicscrum/e2e-harness` | `1.2.0` | `epicscrum/e2e-harness` (Public) | Tagged `v1.2.0` (OIDC publish) |
-| `@epicscrum/agent-framework` | `1.0.1` | `epicscrum/agent-framework` (Public) | Published (OIDC) |
+| `@epicscrum/agent-framework` | `2.0.0` | `epicscrum/agent-framework` (Public) | Published (OIDC) |
 | `@epicscrum/codesentry` | `3.2.0` | `epicscrum/codesentry` (Public) | Published (OIDC) |
 | `@epicscrum/sa-utils` | `1.0.1` | `epicscrum/sa-utils` (Public) | Published (OIDC) |
 | `@epicscrum/firebase-tenancy` | `1.0.1` | `epicscrum/firebase-tenancy` (Public) | Published (OIDC) |
@@ -48,9 +48,12 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `EPIC-AF-001` | Core Package Scaffold, Schemas & Safe Coexistence Engine | Phase 2 | P0 | **Done (`v1.0.1`)** | Dual ESM/CJS/types; `DISPATCH.json` & 7-topology Zod schemas; Managed Marker Block updater for `AGENTS.md`. |
 | `EPIC-AF-002` | Interactive `init`, `switch` & 7 Topology Adapters | Phase 2 | P0 | **Done (`v1.0.1`)** | `init`, `switch`, `sync` CLI commands; `.agents/managed/agent-framework/` isolation. |
-| `EPIC-AF-003` | Binary Loop Validator & Worktree/Claim-Lock Engine | Phase 2 | P0 | **In Progress** | `validate --loop=1\|2` done; remaining: port worktree create/teardown + `claimed_by` lease-lock engine & Archify Docs-sweep hook. |
+| `EPIC-AF-003` | Binary Loop Validator & Worktree/Claim-Lock Engine | Phase 2 | P0 | **In Progress (`v1.1.2` fix)** | `validate --loop=1\|2` done; `v1.1.2` fixed scoped `npx @epicscrum/codesentry scan` invocation; worktree/claim-lock engine superseded by `EPIC-AF-006`. |
 | `EPIC-AF-004` | Publish to Public npm & Release-to-PR Automation | Phase 3 | P1 | **In Progress** | Public npm OIDC publish done; `reusable-notify-consumers.yml` & `reusable-ecosystem-sync-pr.yml` created in `EpicScrum`; remaining: wire `ECOSYSTEM_DISPATCH_TOKEN` & consumer triggers. |
 | `EPIC-AF-005` | Live Documentation MCP Provisioning for Coding-Agent Harnesses | Phase 3 | P1 | **Done (2026-12-22)** | Spec: [EPIC-AF-005](../EPIC-AF-005-docs-mcp-provisioning.md) (PR #1 `e7e3082`, PR #2 `6082b2e`, published as `@epicscrum/agent-framework@1.1.1` / `v1.1.1` `7031294`, 147 tests pass; closed via owner waiver with no `DISPATCH.json`). `init`/`switch`/`sync` merge allowlisted docs MCP servers (Gemini Docs, Claude Code Docs scoped to `claude-code`, Claude Platform Docs, opt-in Context7) into `.mcp.json`, `.agents/mcp_config.json` (Antigravity CLI), `.gemini/settings.json` (legacy Gemini CLI), `.codex/config.toml`; ownership in `.epicscrum/sync-manifest.json`; "consult docs first" rules + `CLAUDE.md` → `@AGENTS.md` import; `validate` `docs_mcp` check. |
+| `EPIC-AF-006` | `v2.0.0` Core: A2A-Inspired Claims, Tamper-Checked Validator, Solo Quick-Claim & Release Hardening | Phase 3 | P0 | **Done (`v2.0.0`, 2026-12-23)** | Spec: [EPIC-AF-006](../EPIC-AF-006-v2-core-claims-handoff-and-gates.md) · Design: [agent-framework-v2-design.md](../agent-framework-v2-design.md). PR #3 (`5aa82fe`), PR #4 (`7803eb0`), tag `v2.0.0` published via OIDC (run `51185164272`, 439 tests pass, `zod >=3.25.28 <5`). |
+| `EPIC-AF-007` | `v2.1.0`: Frontmatter Markdown Backlog, Auto-Generated `00-EPIC-index.md`, GitHub Projects v2 Sync & Cross-Repo Upstream CLI | Phase 3 | P1 | **Queued** | Depends on `EPIC-AF-006`. Strict YAML frontmatter subset in `EPIC-*.md`/`SPRINT-*.md`; `backlog index --write`, `backlog check`, `backlog migrate-index`, `backlog push\|pull`, `backlog upstream`. |
+| `EPIC-AF-008` | `v2.2.0`: Mode 5 Disjoint-Glob Swarm Runner, Serialized Merge Queue & Harness Quota Telemetry | Phase 3 | P2 | **Queued** | Depends on `EPIC-AF-006`. Sharded worktree runner with read/write disjointness checks, 2-failure/20% circuit breaker, and native quota hooks where exposed. |
 
 ---
 
@@ -76,6 +79,7 @@
 | `EPIC-TST-002` | Full Tier A (`≤15m`) & Tier B (`≤30m`) Seeded Stratified Runner | Phase 2 | P0 | **Queued** | Port seeded stratified sampler (`--seed`), Brand Sync toggler, and Loop 1 scoped runner into `@epicscrum/testing`. |
 | `EPIC-TST-003` | Epic-Grouped Evidence Bundles (`00-viewport-sweep/`, `run-manifest.json`, `index.html`) | Phase 2 | P0 | **Queued** | Port structured HTML report + console/4xx gate into `@epicscrum/testing`. |
 | `EPIC-TST-004` | Tiered Dummy Data & Adversarial Boundary Fixtures (`./fixtures`) | Phase 2 | P1 | **Done (`v1.0.1`)** | `BASELINE_SA_FIXTURE` + `LONG_OVERFLOW`, `SYMBOLS_AND_ESCAPE`, `MATH_BOUNDARY` published. |
+| `EPIC-E2E-002` | Visual Manifest `data-visual-id` Localhost Capture, Dev-Only Handshake & Opt-In `VisualJudge` Plugin | Phase 3 | P1 | **Queued** | Depends on `EPIC-AF-006`. Deterministic Playwright frame capture reusing dev server (`NODE_ENV === "development"` `/__epicscrum_dev_id` SHA check) + opt-in `VisualJudge` interface (seeded fixtures only; explicit missing-key status). |
 
 ---
 

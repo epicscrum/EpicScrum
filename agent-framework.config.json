@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.0",
+  "topology": "dual-agent-loop",
+  "protected_branches": [
+    "main",
+    "develop",
+    "staging"
+  ],
+  "roles": {
+    "orchestrator": "antigravity",
+    "builder": "claude-code",
+    "reviewer": "antigravity",
+    "releaser": "human"
+  },
+  "max_mode": "a2a-complex",
+  "risk_floors": {
+    "high": [
+      ".github/**",
+      "package.json",
+      "agent-framework.config.json",
+      ".claude/**",
+      ".githooks/**",
+      ".agents/a2a/waivers.jsonl",
+      "**/firestore.rules",
+      "**/auth/**",
+      "**/billing/**"
+    ],
+    "medium": [
+      "package-lock.json",
+      "tsconfig*.json",
+      "**/tsconfig*.json"
+    ]
+  },
+  "checks": {
+    "codesentry": {
+      "command": "npx @epicscrum/codesentry scan",
+      "args_policy": "none",
+      "required_in_modes": []
+    },
+    "typecheck": {
+      "command": "npx tsc --noEmit",
+      "args_policy": "none",
+      "required_in_modes": []
+    },
+    "test": {
+      "command": "npx vitest run",
+      "args_policy": "none",
+      "required_in_modes": []
+    },
+    "gate:default": {
+      "includes": [
+        "codesentry",
+        "typecheck",
+        "test"
+      ],
+      "args_policy": "none",
+      "required_in_modes": [
+        "solo",
+        "dual-simple",
+        "a2a-complex"
+      ]
+    }
+  },
+  "docs": {
+    "providers": [
+      "gemini-api",
+      "claude-code",
+      "claude-platform"
+    ],
+    "harnesses": [
+      "claude-code",
+      "antigravity-cli"
+    ],
+    "autoDetect": true
+  }
+}
