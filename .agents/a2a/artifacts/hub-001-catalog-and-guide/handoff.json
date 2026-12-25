@@ -1,0 +1,7 @@
+{
+  "task_id": "hub-001-catalog-and-guide",
+  "actor": "claude-code",
+  "head_sha": "b084a3befa1eee78da8700f1621af7e54b85e49b",
+  "tree_sha": "ac15f8318bf41baf088867d9b5b2272e829138ed",
+  "summary": "Created docs/package-selection-guide.md, docs/ecosystem-catalog.json, and updated README.md links + scan-bridge row"
+}

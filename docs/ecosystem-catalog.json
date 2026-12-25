@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "EPIC-HUB-001 / hub-001-catalog-and-guide",
+  "catalog_owner": "epicscrum/EpicScrum",
+  "boundary_note": "EpicScrum is the sole authoritative source for this catalog. @epicscrum/agent-framework and other packages stay decoupled from hardcoded org package lists and link back to this file instead.",
+  "packages": [
+    {
+      "name": "@epicscrum/agent-framework",
+      "repo": "epicscrum/agent-framework",
+      "visibility": "public",
+      "tier": "foundation",
+      "status": "published",
+      "exports": [".", "./schemas", "./validator", "./managed-block", "./tasks", "./claims", "./validate"],
+      "archetypes": ["universal-base"],
+      "install_section": "devDependencies"
+    },
+    {
+      "name": "@epicscrum/epic-creator",
+      "repo": "epicscrum/epic-creator",
+      "visibility": "public",
+      "tier": "foundation",
+      "status": "published",
+      "exports": [".", "./package.json"],
+      "archetypes": ["universal-base"],
+      "install_section": "devDependencies"
+    },
+    {
+      "name": "@epicscrum/codesentry",
+      "repo": "epicscrum/codesentry",
+      "visibility": "public",
+      "tier": "foundation",
+      "status": "published",
+      "exports": [".", "./rules", "./scanner", "./rule-utils", "./config", "./managed-block", "./package.json"],
+      "archetypes": ["universal-base"],
+      "install_section": "devDependencies"
+    },
+    {
+      "name": "@epicscrum/e2e-harness",
+      "repo": "epicscrum/e2e-harness",
+      "visibility": "public",
+      "tier": "foundation",
+      "status": "published",
+      "exports": [".", "./manifest", "./lanes", "./faker", "./run-guard", "./seeder", "./branch-guard", "./preflight", "./gmail-inbox"],
+      "archetypes": ["universal-base"],
+      "install_section": "devDependencies"
+    },
+    {
+      "name": "@epicscrum/testing",
+      "repo": "epicscrum/testing",
+      "visibility": "public",
+      "tier": "foundation",
+      "status": "published",
+      "exports": [".", "./vitest", "./playwright", "./fixtures"],
+      "archetypes": ["universal-base", "shared-npm-package"],
+      "install_section": "devDependencies"
+    },
+    {
+      "name": "@epicscrum/address-input",
+      "repo": "epicscrum/address-input",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": ["."],
+      "archetypes": ["multi-tenant-saas-web-app", "crm-directory-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/document-capture",
+      "repo": "epicscrum/document-capture",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": ["."],
+      "archetypes": ["mobile-field-capture-pwa", "crm-directory-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/document-engine",
+      "repo": "epicscrum/document-engine",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": [".", "./pdf"],
+      "archetypes": ["multi-tenant-saas-web-app", "crm-directory-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/email-kit",
+      "repo": "epicscrum/email-kit",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": [".", "./render"],
+      "archetypes": ["multi-tenant-saas-web-app", "crm-directory-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/firebase-tenancy",
+      "repo": "epicscrum/firebase-tenancy",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": [".", "./server"],
+      "archetypes": ["multi-tenant-saas-web-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/offline-sync",
+      "repo": "epicscrum/offline-sync",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": ["."],
+      "archetypes": ["mobile-field-capture-pwa"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/sa-utils",
+      "repo": "epicscrum/sa-utils",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": ["."],
+      "archetypes": ["multi-tenant-saas-web-app", "crm-directory-app", "mobile-field-capture-pwa"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/wizard-kit",
+      "repo": "epicscrum/wizard-kit",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": ["."],
+      "archetypes": ["multi-tenant-saas-web-app", "crm-directory-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/ui",
+      "repo": "epicscrum/ui",
+      "visibility": "public",
+      "tier": "domain",
+      "status": "published",
+      "exports": ["."],
+      "archetypes": ["multi-tenant-saas-web-app", "crm-directory-app"],
+      "install_section": "dependencies"
+    },
+    {
+      "name": "@epicscrum/scan-bridge",
+      "repo": "epicscrum/scan-bridge",
+      "visibility": "public",
+      "tier": "experimental",
+      "status": "scaffolded-unpublished",
+      "exports": ["."],
+      "archetypes": ["mobile-field-capture-pwa"],
+      "install_section": "not-yet-published"
+    },
+    {
+      "name": "@epicscrum/omnivision-document-scanner",
+      "repo": "epicscrum/OmniVision-AI",
+      "visibility": "private",
+      "tier": "private-hybrid",
+      "status": "private",
+      "exports": ["."],
+      "archetypes": ["private-hybrid-app-plus-service-repo"],
+      "install_section": "workspace-internal"
+    }
+  ]
+}

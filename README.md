@@ -6,6 +6,8 @@ Central governance, architecture blueprints, hub backlog, standardized `ecosyste
 
 ## Published `@epicscrum/*` Modules
 
+> Full package/repo catalog (including scaffolded and private-hybrid entries) and install guidance: [`docs/package-selection-guide.md`](docs/package-selection-guide.md) · [`docs/ecosystem-catalog.json`](docs/ecosystem-catalog.json).
+
 | Package | Repository | Purpose |
 | :--- | :--- | :--- |
 | `@epicscrum/agent-framework` | [epicscrum/agent-framework](https://github.com/epicscrum/agent-framework) | Universal workflow kernel (`v2.0.1`): topologies, claims/handoffs, hooks, docs MCP & binary loop validator |
@@ -21,6 +23,7 @@ Central governance, architecture blueprints, hub backlog, standardized `ecosyste
 | `@epicscrum/document-engine` | [epicscrum/document-engine](https://github.com/epicscrum/document-engine) | PDF filename builders, browser element print helper & `@react-pdf/renderer` header identity |
 | `@epicscrum/email-kit` | [epicscrum/email-kit](https://github.com/epicscrum/email-kit) | Outlook/Gmail-safe React email shell components & server HTML renderer |
 | `@epicscrum/offline-sync` | [epicscrum/offline-sync](https://github.com/epicscrum/offline-sync) | Network-quality upload gate, GPS pin capture & Service Worker Background Sync wake-up |
+| `@epicscrum/scan-bridge` | [epicscrum/scan-bridge](https://github.com/epicscrum/scan-bridge) | Hardware-capture bridge adapters — **status: scaffolded / unpublished** |
 
 ---
 
