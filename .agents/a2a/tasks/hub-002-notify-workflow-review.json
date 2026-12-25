@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0",
+  "task_id": "hub-002-notify-workflow-review",
+  "epic_id": "EPIC-HUB-002",
+  "mode": "solo",
+  "base_branch": "main",
+  "base_sha": "f85c3e3a0f34923418a25bde222aa3394050ffc3",
+  "allowed_files": [
+    ".github/workflows/reusable-notify-consumers.yml"
+  ],
+  "forbidden_touches": [
+    "agent-framework.config.json",
+    "epic-creator.config.json"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ac-notify-no-hardcoded-consumers",
+      "description": "reusable-notify-consumers.yml requires or sources consumer_repos without hardcoding app names in the public hub workflow.",
+      "check_id": "codesentry"
+    }
+  ]
+}
