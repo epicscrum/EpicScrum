@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0",
+  "task_id": "hub-002-template-baseline",
+  "epic_id": "EPIC-HUB-002",
+  "mode": "dual-simple",
+  "base_branch": "main",
+  "base_sha": "6ef38f38ed7855808b7b49421caae728ed081e0b",
+  "allowed_files": [
+    "templates/new-module/**"
+  ],
+  "forbidden_touches": [
+    ".github/**",
+    "agent-framework.config.json",
+    "epic-creator.config.json",
+    "local-app-configs/**"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ac-template-complete",
+      "description": "templates/new-module includes .gitattributes, CODEOWNERS, CHANGELOG.md, README.md, scripts/smoke.mjs, dual tsconfig files, ci.yml, and matching package.json smoke script.",
+      "check_id": "codesentry"
+    },
+    {
+      "id": "ac-template-self-contained",
+      "description": "templates/new-module does not bake in agent-framework.config.json or epic-creator.config.json.",
+      "check_id": "codesentry"
+    }
+  ]
+}
