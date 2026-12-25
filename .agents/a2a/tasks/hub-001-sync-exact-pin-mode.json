@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.0",
+  "task_id": "hub-001-sync-exact-pin-mode",
+  "epic_id": "EPIC-HUB-001",
+  "mode": "solo",
+  "base_branch": "main",
+  "base_sha": "72b6cc9aea76af5e075cc9e57eb1a88e1b741fe4",
+  "allowed_files": [
+    "templates/scripts/sync-ecosystem-packages.mjs"
+  ],
+  "forbidden_touches": [
+    ".github/**",
+    "agent-framework.config.json",
+    "epic-creator.config.json"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ac-exact-pin-default",
+      "description": "sync-ecosystem-packages.mjs preserves exact pins (e.g. 1.2.3 -> 1.2.4) instead of forcing caret ranges, and supports --exact flag.",
+      "check_id": "codesentry"
+    }
+  ]
+}
