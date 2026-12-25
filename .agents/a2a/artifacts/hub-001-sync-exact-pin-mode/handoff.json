@@ -1,0 +1,7 @@
+{
+  "task_id": "hub-001-sync-exact-pin-mode",
+  "actor": "claude-code",
+  "head_sha": "75da94caef6cdf074cf8455b13ba92a01978a3a8",
+  "tree_sha": "0e7f2283941f66213ff955848191168c4c662739",
+  "summary": "Updated sync-ecosystem-packages.mjs to preserve exact/caret/tilde pins and support --exact flag"
+}
