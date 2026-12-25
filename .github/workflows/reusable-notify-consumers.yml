@@ -10,9 +10,13 @@ on:
         required: true
         type: string
       consumer_repos:
-        description: Comma-separated list of owner/repo targets
+        description: >-
+          Comma-separated list of owner/repo targets. Callers must pass this
+          explicitly or source it from a repo/org variable such as
+          vars.ECOSYSTEM_CONSUMER_REPOS. Defaults to empty, which skips
+          dispatch cleanly.
         type: string
-        default: "epicscrum/Invoice-Manager,epicscrum/BillSplitter,epicscrum/ContactManager,epicscrum/HomeInvestor"
+        default: ""
     secrets:
       ECOSYSTEM_DISPATCH_TOKEN:
         required: false
@@ -30,6 +34,10 @@ jobs:
         run: |
           if [ -z "${GH_TOKEN:-}" ]; then
             echo "ECOSYSTEM_DISPATCH_TOKEN is not configured — skipping consumer dispatch."
+            exit 0
+          fi
+          if [ -z "${CONSUMER_REPOS:-}" ]; then
+            echo "consumer_repos is not set — skipping consumer dispatch. Pass it explicitly or via a repo/org variable such as vars.ECOSYSTEM_CONSUMER_REPOS."
             exit 0
           fi
           IFS=',' read -ra REPOS <<< "$CONSUMER_REPOS"
