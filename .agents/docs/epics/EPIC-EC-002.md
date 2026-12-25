@@ -48,8 +48,7 @@ Close the `publish.yml` smoke/notify gap on `@epicscrum/epic-creator` and verify
     {
       "id": "ac-ec-publish-smoke",
       "description": "publish.yml runs npm run smoke before npm publish and includes reusable-notify-consumers.yml job.",
-      "check_id": "codesentry",
-      "target_file": ".github/workflows/publish.yml"
+      "check_id": "codesentry"
     }
   ]
 }
@@ -74,8 +73,7 @@ Close the `publish.yml` smoke/notify gap on `@epicscrum/epic-creator` and verify
     {
       "id": "ac-ec-readme",
       "description": "README.md CLI examples match src/cli.ts and remain accurate for human and AI developers.",
-      "check_id": "codesentry",
-      "target_file": "README.md"
+      "check_id": "codesentry"
     }
   ]
 }

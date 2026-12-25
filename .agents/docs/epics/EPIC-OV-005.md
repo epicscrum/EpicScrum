@@ -53,8 +53,7 @@ Align `epicscrum/OmniVision-AI` to the org maintenance and README baseline while
     {
       "id": "ac-ov-baseline",
       "description": "CODEOWNERS and CHANGELOG.md exist and lean private-repo CI/release strategy is documented.",
-      "check_id": "codesentry",
-      "target_file": "CHANGELOG.md"
+      "check_id": "codesentry"
     }
   ]
 }
@@ -79,8 +78,7 @@ Align `epicscrum/OmniVision-AI` to the org maintenance and README baseline while
     {
       "id": "ac-ov-readme",
       "description": "README.md clearly distinguishes the OmniVision app from the published @epicscrum/omnivision-document-scanner package for human and AI developers.",
-      "check_id": "codesentry",
-      "target_file": "README.md"
+      "check_id": "codesentry"
     }
   ]
 }

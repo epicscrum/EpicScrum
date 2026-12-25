@@ -85,8 +85,7 @@ Align `@epicscrum/e2e-harness` (`epicscrum/e2e-harness`) to the consistent build
     {
       "id": "ac-readme-human-ai",
       "description": "README.md clearly explains purpose, install method, exports, API usage, constraints, and non-goals for human and AI developers with zero private app names.",
-      "check_id": "codesentry",
-      "target_file": "README.md"
+      "check_id": "codesentry"
     }
   ]
 }

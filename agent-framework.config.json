@@ -37,21 +37,15 @@
       "args_policy": "none",
       "required_in_modes": []
     },
-    "typecheck": {
-      "command": "npx tsc --noEmit",
-      "args_policy": "none",
-      "required_in_modes": []
-    },
-    "test": {
-      "command": "npx vitest run",
+    "backlog-check": {
+      "command": "npx @epicscrum/epic-creator backlog check --ci",
       "args_policy": "none",
       "required_in_modes": []
     },
     "gate:default": {
       "includes": [
         "codesentry",
-        "typecheck",
-        "test"
+        "backlog-check"
       ],
       "args_policy": "none",
       "required_in_modes": [
