@@ -10,9 +10,9 @@
       "visibility": "public",
       "tier": "foundation",
       "status": "published",
-      "exports": ["."],
+      "exports": [".", "./schemas", "./validator", "./managed-block", "./tasks", "./claims", "./validate"],
       "archetypes": ["universal-base"],
-      "install_section": "dependencies"
+      "install_section": "devDependencies"
     },
     {
       "name": "@epicscrum/epic-creator",
@@ -20,7 +20,7 @@
       "visibility": "public",
       "tier": "foundation",
       "status": "published",
-      "exports": ["."],
+      "exports": [".", "./package.json"],
       "archetypes": ["universal-base"],
       "install_section": "devDependencies"
     },
