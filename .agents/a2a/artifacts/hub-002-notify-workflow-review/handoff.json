@@ -1,0 +1,7 @@
+{
+  "task_id": "hub-002-notify-workflow-review",
+  "actor": "claude-code",
+  "head_sha": "9400d1be4645772b25aaa950d8bebf2a9693c0af",
+  "tree_sha": "cc9241278ada5950a6c2c216393daab5f8fb9a98",
+  "summary": "Removed hardcoded consumer app names from reusable-notify-consumers.yml"
+}
