@@ -7,7 +7,13 @@
  * 3. Runs `*-contract.test.ts` (if present), `tsc --noEmit`, and `vitest run`.
  * 4. If any gate fails, `package.json` is restored and the script exits 1.
  *
- * Flags: --dry-run (report only) · --install (run `npm install` for bumped packages)
+ * Pin style is preserved by default: a `^1.2.3` range bumps to `^1.2.4`, a `~1.2.3`
+ * range bumps to `~1.2.4`, and an exact `1.2.3` pin bumps to an exact `1.2.4`.
+ *
+ * Flags:
+ *   --dry-run (report only)
+ *   --install (run `npm install` for bumped packages)
+ *   --exact   (force exact pins for every bump, stripping any existing `^`/`~` prefix)
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,6 +27,7 @@ const CONTRACT_DIRS = ["src/tests/unit", "tests/unit", "tests"];
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has("--dry-run");
 const INSTALL = args.has("--install");
+const EXACT = args.has("--exact");
 
 const parseVersion = (text) => {
   const m = /(\d+)\.(\d+)\.(\d+)/.exec(String(text ?? ""));
@@ -33,6 +40,12 @@ function isNewer(latest, pinned) {
   if (!a || !b) return false;
   for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return a[i] > b[i];
   return false;
+}
+
+function nextRange(range, latest) {
+  if (EXACT) return latest;
+  const prefix = /^[\^~]/.exec(range);
+  return prefix ? `${prefix[0]}${latest}` : latest;
 }
 
 function localSiblingVersion(name) {
@@ -99,8 +112,9 @@ function main() {
       if (!latest) {
         console.log(`• ${name}: could not determine latest — keeping ${range}`);
       } else if (isNewer(latest, range)) {
-        console.log(`• ${name}: ${range} -> ^${latest}`);
-        manifest[section][name] = `^${latest}`;
+        const updated = nextRange(range, latest);
+        console.log(`• ${name}: ${range} -> ${updated}`);
+        manifest[section][name] = updated;
         bumps.push(name);
       } else {
         console.log(`✓ ${name}: ${range} is up to date (latest ${latest})`);
