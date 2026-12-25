@@ -1,0 +1,7 @@
+{
+  "task_id": "hub-002-template-baseline",
+  "actor": "claude-code",
+  "head_sha": "ccffeba6cffa5f854ac20c82ba5407bd9b4b5120",
+  "tree_sha": "5acfe32d324ee038713146bd8b49c8d9288b54ce",
+  "summary": "Aligned"
+}
