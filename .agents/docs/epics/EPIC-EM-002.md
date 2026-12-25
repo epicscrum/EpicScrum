@@ -84,8 +84,7 @@ Align `@epicscrum/email-kit` (`epicscrum/email-kit`) to the consistent build, ma
     {
       "id": "ac-readme-human-ai",
       "description": "README.md clearly explains purpose, install method, exports, API usage, constraints, and non-goals for human and AI developers with zero private app names.",
-      "check_id": "codesentry",
-      "target_file": "README.md"
+      "check_id": "codesentry"
     }
   ]
 }

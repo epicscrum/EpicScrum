@@ -69,20 +69,17 @@ Provide a single, public-hygiene-safe source of truth inside `EpicScrum` so both
     {
       "id": "ac-guide-created",
       "description": "docs/package-selection-guide.md covers application archetypes, exact-pin vs caret policy, preferred install method, and hub catalog boundary.",
-      "check_id": "codesentry",
-      "target_file": "docs/package-selection-guide.md"
+      "check_id": "codesentry"
     },
     {
       "id": "ac-catalog-created",
       "description": "docs/ecosystem-catalog.json lists all @epicscrum/* packages including scan-bridge and OmniVision-AI visibility metadata with no private app names or local paths.",
-      "check_id": "codesentry",
-      "target_file": "docs/ecosystem-catalog.json"
+      "check_id": "codesentry"
     },
     {
       "id": "ac-readme-linked",
       "description": "README.md links to docs/package-selection-guide.md and includes scan-bridge status.",
-      "check_id": "codesentry",
-      "target_file": "README.md"
+      "check_id": "codesentry"
     }
   ]
 }
@@ -108,8 +105,7 @@ Provide a single, public-hygiene-safe source of truth inside `EpicScrum` so both
     {
       "id": "ac-exact-pin-default",
       "description": "sync-ecosystem-packages.mjs preserves exact pins (e.g. 1.2.3 -> 1.2.4) instead of forcing caret ranges, and supports --exact flag.",
-      "check_id": "codesentry",
-      "target_file": "templates/scripts/sync-ecosystem-packages.mjs"
+      "check_id": "codesentry"
     }
   ]
 }

@@ -78,8 +78,7 @@ Align `@epicscrum/agent-framework` with the shared package maintenance baseline,
     {
       "id": "ac-af-readme",
       "description": "README.md documents the EpicScrum hub catalog boundary and matches current v2.0.1 exports and CLI.",
-      "check_id": "codesentry",
-      "target_file": "README.md"
+      "check_id": "codesentry"
     }
   ]
 }

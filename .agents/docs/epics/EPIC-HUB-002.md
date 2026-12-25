@@ -62,14 +62,12 @@ Align `templates/new-module/` and hub reusable release workflows to the `epic-cr
     {
       "id": "ac-template-complete",
       "description": "templates/new-module includes .gitattributes, CODEOWNERS, CHANGELOG.md, README.md, scripts/smoke.mjs, dual tsconfig files, ci.yml, and matching package.json smoke script.",
-      "check_id": "codesentry",
-      "target_file": "templates/new-module/package.json"
+      "check_id": "codesentry"
     },
     {
       "id": "ac-template-self-contained",
       "description": "templates/new-module does not bake in agent-framework.config.json or epic-creator.config.json.",
-      "check_id": "codesentry",
-      "target_file": "templates/new-module/README.md"
+      "check_id": "codesentry"
     }
   ]
 }
@@ -94,8 +92,7 @@ Align `templates/new-module/` and hub reusable release workflows to the `epic-cr
     {
       "id": "ac-notify-no-hardcoded-consumers",
       "description": "reusable-notify-consumers.yml requires or sources consumer_repos without hardcoding app names in the public hub workflow.",
-      "check_id": "codesentry",
-      "target_file": ".github/workflows/reusable-notify-consumers.yml"
+      "check_id": "codesentry"
     }
   ]
 }
