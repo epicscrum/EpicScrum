@@ -3,13 +3,18 @@ id: EPIC-HUB-001
 title: "Package Selection Guide, Application Archetypes & Ecosystem Catalog"
 priority: P1
 phase: Phase 3
-status: QUEUED
+status: COMPLETED
 target_branch: feature/epic-hub-001-package-selection-guide
 base_branch: main
 depends_on: []
 implementing_repo: epicscrum/EpicScrum
 mode: dual-simple
 task_ids: [hub-001-catalog-and-guide, hub-001-sync-exact-pin-mode]
+completed_at: 2026-12-26
+completion_ref: "https://github.com/epicscrum/EpicScrum/pull/4"
+completed_task_ids: [hub-001-catalog-and-guide, hub-001-sync-exact-pin-mode]
+docs_updated: ["README.md"]
+lessons_none_reason: "Cross-repo alignment lessons captured in PR summaries and EpicScrum session notes."
 ---
 
 # Package Selection Guide, Application Archetypes & Ecosystem Catalog

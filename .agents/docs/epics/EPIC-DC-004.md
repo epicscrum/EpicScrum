@@ -3,13 +3,18 @@ id: EPIC-DC-004
 title: "Align @epicscrum/document-capture Build, Maintenance & README"
 priority: P2
 phase: Phase 3
-status: QUEUED
+status: COMPLETED
 target_branch: feature/epic-dc-004-align-baseline
 base_branch: main
 depends_on: []
 implementing_repo: epicscrum/document-capture
 mode: dual-simple
 task_ids: [epic-dc-004-baseline-files, epic-dc-004-readme-review]
+completed_at: 2026-12-26
+completion_ref: "https://github.com/epicscrum/document-capture/pull/1"
+completed_task_ids: [epic-dc-004-baseline-files, epic-dc-004-readme-review]
+docs_updated: ["README.md"]
+lessons_none_reason: "Cross-repo alignment lessons captured in PR summaries and EpicScrum session notes."
 ---
 
 # Align @epicscrum/document-capture Build, Maintenance & README

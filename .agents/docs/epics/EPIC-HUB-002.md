@@ -3,13 +3,18 @@ id: EPIC-HUB-002
 title: "Align templates/new-module & Hub Baseline to epic-creator / agent-framework Method"
 priority: P1
 phase: Phase 3
-status: QUEUED
+status: COMPLETED
 target_branch: feature/epic-hub-002-new-module-template
 base_branch: main
 depends_on: [EPIC-HUB-001]
 implementing_repo: epicscrum/EpicScrum
 mode: dual-simple
 task_ids: [hub-002-template-baseline, hub-002-notify-workflow-review]
+completed_at: 2026-12-26
+completion_ref: "https://github.com/epicscrum/EpicScrum/pull/8"
+completed_task_ids: [hub-002-template-baseline, hub-002-notify-workflow-review]
+docs_updated: ["README.md"]
+lessons_none_reason: "Cross-repo alignment lessons captured in PR summaries and EpicScrum session notes."
 ---
 
 # Align `templates/new-module` & Hub Baseline to `epic-creator` / `agent-framework` Method

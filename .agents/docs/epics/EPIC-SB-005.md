@@ -3,13 +3,18 @@ id: EPIC-SB-005
 title: "Align @epicscrum/scan-bridge Build, Maintenance & README"
 priority: P2
 phase: Phase 3
-status: QUEUED
+status: COMPLETED
 target_branch: feature/epic-sb-005-align-baseline
 base_branch: main
 depends_on: []
 implementing_repo: epicscrum/scan-bridge
 mode: dual-simple
 task_ids: [epic-sb-005-baseline-files, epic-sb-005-readme-review]
+completed_at: 2026-12-26
+completion_ref: "https://github.com/epicscrum/scan-bridge/pull/1"
+completed_task_ids: [epic-sb-005-baseline-files, epic-sb-005-readme-review]
+docs_updated: ["README.md"]
+lessons_none_reason: "Cross-repo alignment lessons captured in PR summaries and EpicScrum session notes."
 ---
 
 # Align @epicscrum/scan-bridge Build, Maintenance & README
