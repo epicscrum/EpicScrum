@@ -149,10 +149,10 @@
       "repo": "epicscrum/scan-bridge",
       "visibility": "public",
       "tier": "experimental",
-      "status": "scaffolded-unpublished",
+      "status": "published",
       "exports": ["."],
       "archetypes": ["mobile-field-capture-pwa"],
-      "install_section": "not-yet-published"
+      "install_section": "dependencies"
     },
     {
       "name": "@epicscrum/omnivision-document-scanner",
