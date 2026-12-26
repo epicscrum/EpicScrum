@@ -3,13 +3,18 @@ id: EPIC-EM-002
 title: "Align @epicscrum/email-kit Build, Maintenance & README"
 priority: P2
 phase: Phase 3
-status: QUEUED
+status: COMPLETED
 target_branch: feature/epic-em-002-align-baseline
 base_branch: main
 depends_on: []
 implementing_repo: epicscrum/email-kit
 mode: dual-simple
 task_ids: [epic-em-002-baseline-files, epic-em-002-readme-review]
+completed_at: 2026-12-26
+completion_ref: "https://github.com/epicscrum/email-kit/pull/1"
+completed_task_ids: [epic-em-002-baseline-files, epic-em-002-readme-review]
+docs_updated: ["README.md"]
+lessons_none_reason: "Cross-repo alignment lessons captured in PR summaries and EpicScrum session notes."
 ---
 
 # Align @epicscrum/email-kit Build, Maintenance & README

@@ -3,13 +3,18 @@ id: EPIC-EC-002
 title: "Align @epicscrum/epic-creator publish.yml & Review README for Human & AI Devs"
 priority: P2
 phase: Phase 3
-status: QUEUED
+status: COMPLETED
 target_branch: feature/epic-ec-002-readme-review
 base_branch: main
 depends_on: []
 implementing_repo: epicscrum/epic-creator
 mode: solo
 task_ids: [ec-002-publish-smoke-notify, ec-002-readme-review]
+completed_at: 2026-12-26
+completion_ref: "https://github.com/epicscrum/epic-creator/pull/12"
+completed_task_ids: [ec-002-publish-smoke-notify, ec-002-readme-review]
+docs_updated: ["README.md"]
+lessons_none_reason: "Cross-repo alignment lessons captured in PR summaries and EpicScrum session notes."
 ---
 
 # Align @epicscrum/epic-creator publish.yml & Review README for Human & AI Devs
